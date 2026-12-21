@@ -1,0 +1,372 @@
+[gd_scene load_steps=32 format=3]
+
+[sub_resource type="StandardMaterial3D" id="s1"]
+albedo_color = Color(0.10, 0.10, 0.12, 1)
+roughness = 1.0
+
+[sub_resource type="PlaneMesh" id="s2"]
+size = Vector2(20, 20)
+
+[sub_resource type="BoxMesh" id="s3"]
+size = Vector3(20, 6, 0.4)
+
+[sub_resource type="PlaneMesh" id="s4"]
+size = Vector2(1.6, 1.0)
+
+[sub_resource type="CapsuleMesh" id="s5"]
+radius = 0.35
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="s6"]
+albedo_color = Color(0.5, 0.5, 0.55, 1)
+
+[sub_resource type="BoxMesh" id="s7"]
+size = Vector3(1, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="s8"]
+albedo_color = Color(0.85, 0.61, 0.30, 1)
+emission_enabled = true
+emission = Color(1.00, 0.72, 0.35, 1)
+
+[sub_resource type="StandardMaterial3D" id="s9"]
+albedo_color = Color(0.14, 0.17, 0.36, 1)
+emission_enabled = true
+emission = Color(0.16, 0.20, 0.42, 1)
+
+[sub_resource type="StandardMaterial3D" id="s10"]
+albedo_color = Color(0.72, 0.55, 0.30, 1)
+emission_enabled = true
+emission = Color(0.85, 0.65, 0.35, 1)
+
+[sub_resource type="StandardMaterial3D" id="s11"]
+albedo_color = Color(0.26, 0.22, 0.29, 1)
+emission_enabled = true
+emission = Color(0.30, 0.26, 0.34, 1)
+
+[sub_resource type="StandardMaterial3D" id="s12"]
+albedo_color = Color(0.09, 0.72, 0.59, 1)
+emission_enabled = true
+emission = Color(0.10, 0.85, 0.70, 1)
+
+[sub_resource type="StandardMaterial3D" id="s13"]
+albedo_color = Color(0.53, 0.72, 0.24, 1)
+emission_enabled = true
+emission = Color(0.62, 0.85, 0.28, 1)
+
+[sub_resource type="StandardMaterial3D" id="s14"]
+albedo_color = Color(0.07, 0.26, 0.27, 1)
+emission_enabled = true
+emission = Color(0.08, 0.30, 0.32, 1)
+
+[sub_resource type="StandardMaterial3D" id="s15"]
+albedo_color = Color(0.22, 0.24, 0.23, 1)
+emission_enabled = true
+emission = Color(0.26, 0.28, 0.27, 1)
+
+[sub_resource type="StandardMaterial3D" id="s16"]
+albedo_color = Color(0.85, 0.38, 0.09, 1)
+emission_enabled = true
+emission = Color(1.00, 0.45, 0.10, 1)
+
+[sub_resource type="StandardMaterial3D" id="s17"]
+albedo_color = Color(0.10, 0.07, 0.06, 1)
+emission_enabled = true
+emission = Color(0.12, 0.08, 0.07, 1)
+
+[sub_resource type="StandardMaterial3D" id="s18"]
+albedo_color = Color(0.72, 0.66, 0.53, 1)
+emission_enabled = true
+emission = Color(0.85, 0.78, 0.62, 1)
+
+[sub_resource type="StandardMaterial3D" id="s19"]
+albedo_color = Color(0.30, 0.17, 0.10, 1)
+emission_enabled = true
+emission = Color(0.35, 0.20, 0.12, 1)
+
+[sub_resource type="StandardMaterial3D" id="s20"]
+albedo_color = Color(0.47, 0.72, 0.85, 1)
+emission_enabled = true
+emission = Color(0.55, 0.85, 1.00, 1)
+
+[sub_resource type="StandardMaterial3D" id="s21"]
+albedo_color = Color(0.66, 0.73, 0.78, 1)
+emission_enabled = true
+emission = Color(0.78, 0.86, 0.92, 1)
+
+[sub_resource type="StandardMaterial3D" id="s22"]
+albedo_color = Color(0.81, 0.82, 0.85, 1)
+emission_enabled = true
+emission = Color(0.95, 0.97, 1.00, 1)
+
+[sub_resource type="StandardMaterial3D" id="s23"]
+albedo_color = Color(0.26, 0.38, 0.51, 1)
+emission_enabled = true
+emission = Color(0.30, 0.45, 0.60, 1)
+
+[sub_resource type="StandardMaterial3D" id="s24"]
+albedo_color = Color(0.53, 0.10, 0.17, 1)
+emission_enabled = true
+emission = Color(0.62, 0.12, 0.20, 1)
+
+[sub_resource type="StandardMaterial3D" id="s25"]
+albedo_color = Color(0.34, 0.20, 0.37, 1)
+emission_enabled = true
+emission = Color(0.40, 0.24, 0.44, 1)
+
+[sub_resource type="StandardMaterial3D" id="s26"]
+albedo_color = Color(0.75, 0.71, 0.63, 1)
+emission_enabled = true
+emission = Color(0.88, 0.84, 0.74, 1)
+
+[sub_resource type="StandardMaterial3D" id="s27"]
+albedo_color = Color(0.29, 0.17, 0.19, 1)
+emission_enabled = true
+emission = Color(0.34, 0.20, 0.22, 1)
+
+[sub_resource type="StandardMaterial3D" id="s28"]
+albedo_color = Color(0.55, 0.21, 0.85, 1)
+emission_enabled = true
+emission = Color(0.65, 0.25, 1.00, 1)
+
+[sub_resource type="StandardMaterial3D" id="s29"]
+albedo_color = Color(0.85, 0.66, 0.21, 1)
+emission_enabled = true
+emission = Color(1.00, 0.78, 0.25, 1)
+
+[sub_resource type="StandardMaterial3D" id="s30"]
+albedo_color = Color(0.12, 0.09, 0.17, 1)
+emission_enabled = true
+emission = Color(0.14, 0.10, 0.20, 1)
+
+[sub_resource type="StandardMaterial3D" id="s31"]
+albedo_color = Color(0.34, 0.26, 0.47, 1)
+emission_enabled = true
+emission = Color(0.40, 0.30, 0.55, 1)
+
+[node name="StyleGuide" type="Node3D"]
+
+[node name="Floor" type="MeshInstance3D" parent="."]
+mesh = SubResource("s2")
+material_override = SubResource("s1")
+
+[node name="Wall" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -6)
+mesh = SubResource("s3")
+material_override = SubResource("s1")
+
+[node name="RealmLabel0" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.8, 5.20, -5.7)
+text = "Hub / Lantern Spire"
+override_enabled = true
+override_font_size = 24
+
+[node name="Swatch0_0" type="MeshInstance3D" parent="."]
+rotation = Vector3(1.5708, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.40, 5.00, -5.75)
+mesh = SubResource("s4")
+material_override = SubResource("s8")
+
+[node name="Swatch0_1" type="MeshInstance3D" parent="."]
+rotation = Vector3(1.5708, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.30, 5.00, -5.75)
+mesh = SubResource("s4")
+material_override = SubResource("s9")
+
+[node name="Swatch0_2" type="MeshInstance3D" parent="."]
+rotation = Vector3(1.5708, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.20, 5.00, -5.75)
+mesh = SubResource("s4")
+material_override = SubResource("s10")
+
+[node name="Swatch0_3" type="MeshInstance3D" parent="."]
+rotation = Vector3(1.5708, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.90, 5.00, -5.75)
+mesh = SubResource("s4")
+material_override = SubResource("s11")
+
+[node name="RealmLabel1" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.8, 3.80, -5.7)
+text = "Drowned Orchard"
+override_enabled = true
+override_font_size = 24
+
+[node name="Swatch1_0" type="MeshInstance3D" parent="."]
+rotation = Vector3(1.5708, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.40, 3.60, -5.75)
+mesh = SubResource("s4")
+material_override = SubResource("s12")
+
+[node name="Swatch1_1" type="MeshInstance3D" parent="."]
+rotation = Vector3(1.5708, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.30, 3.60, -5.75)
+mesh = SubResource("s4")
+material_override = SubResource("s13")
+
+[node name="Swatch1_2" type="MeshInstance3D" parent="."]
+rotation = Vector3(1.5708, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.20, 3.60, -5.75)
+mesh = SubResource("s4")
+material_override = SubResource("s14")
+
+[node name="Swatch1_3" type="MeshInstance3D" parent="."]
+rotation = Vector3(1.5708, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.90, 3.60, -5.75)
+mesh = SubResource("s4")
+material_override = SubResource("s15")
+
+[node name="RealmLabel2" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.8, 2.40, -5.7)
+text = "Cinder Archive"
+override_enabled = true
+override_font_size = 24
+
+[node name="Swatch2_0" type="MeshInstance3D" parent="."]
+rotation = Vector3(1.5708, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.40, 2.20, -5.75)
+mesh = SubResource("s4")
+material_override = SubResource("s16")
+
+[node name="Swatch2_1" type="MeshInstance3D" parent="."]
+rotation = Vector3(1.5708, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.30, 2.20, -5.75)
+mesh = SubResource("s4")
+material_override = SubResource("s17")
+
+[node name="Swatch2_2" type="MeshInstance3D" parent="."]
+rotation = Vector3(1.5708, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.20, 2.20, -5.75)
+mesh = SubResource("s4")
+material_override = SubResource("s18")
+
+[node name="Swatch2_3" type="MeshInstance3D" parent="."]
+rotation = Vector3(1.5708, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.90, 2.20, -5.75)
+mesh = SubResource("s4")
+material_override = SubResource("s19")
+
+[node name="RealmLabel3" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.8, 1.00, -5.7)
+text = "Glass Tundra"
+override_enabled = true
+override_font_size = 24
+
+[node name="Swatch3_0" type="MeshInstance3D" parent="."]
+rotation = Vector3(1.5708, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.40, 0.80, -5.75)
+mesh = SubResource("s4")
+material_override = SubResource("s20")
+
+[node name="Swatch3_1" type="MeshInstance3D" parent="."]
+rotation = Vector3(1.5708, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.30, 0.80, -5.75)
+mesh = SubResource("s4")
+material_override = SubResource("s21")
+
+[node name="Swatch3_2" type="MeshInstance3D" parent="."]
+rotation = Vector3(1.5708, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.20, 0.80, -5.75)
+mesh = SubResource("s4")
+material_override = SubResource("s22")
+
+[node name="Swatch3_3" type="MeshInstance3D" parent="."]
+rotation = Vector3(1.5708, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.90, 0.80, -5.75)
+mesh = SubResource("s4")
+material_override = SubResource("s23")
+
+[node name="RealmLabel4" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.8, -0.40, -5.7)
+text = "Bone Vineyard"
+override_enabled = true
+override_font_size = 24
+
+[node name="Swatch4_0" type="MeshInstance3D" parent="."]
+rotation = Vector3(1.5708, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.40, -0.60, -5.75)
+mesh = SubResource("s4")
+material_override = SubResource("s24")
+
+[node name="Swatch4_1" type="MeshInstance3D" parent="."]
+rotation = Vector3(1.5708, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.30, -0.60, -5.75)
+mesh = SubResource("s4")
+material_override = SubResource("s25")
+
+[node name="Swatch4_2" type="MeshInstance3D" parent="."]
+rotation = Vector3(1.5708, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.20, -0.60, -5.75)
+mesh = SubResource("s4")
+material_override = SubResource("s26")
+
+[node name="Swatch4_3" type="MeshInstance3D" parent="."]
+rotation = Vector3(1.5708, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.90, -0.60, -5.75)
+mesh = SubResource("s4")
+material_override = SubResource("s27")
+
+[node name="RealmLabel5" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.8, -1.80, -5.7)
+text = "Hollow Crown"
+override_enabled = true
+override_font_size = 24
+
+[node name="Swatch5_0" type="MeshInstance3D" parent="."]
+rotation = Vector3(1.5708, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.40, -2.00, -5.75)
+mesh = SubResource("s4")
+material_override = SubResource("s28")
+
+[node name="Swatch5_1" type="MeshInstance3D" parent="."]
+rotation = Vector3(1.5708, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.30, -2.00, -5.75)
+mesh = SubResource("s4")
+material_override = SubResource("s29")
+
+[node name="Swatch5_2" type="MeshInstance3D" parent="."]
+rotation = Vector3(1.5708, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.20, -2.00, -5.75)
+mesh = SubResource("s4")
+material_override = SubResource("s30")
+
+[node name="Swatch5_3" type="MeshInstance3D" parent="."]
+rotation = Vector3(1.5708, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.90, -2.00, -5.75)
+mesh = SubResource("s4")
+material_override = SubResource("s31")
+
+[node name="ScaleRef" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0.9, -3)
+mesh = SubResource("s5")
+
+[node name="ScaleLabel" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 2.15, -3)
+text = "player = 1.8 m\nmetro cube = 1 m\n1 unit = 1 meter"
+override_enabled = true
+
+[node name="MeterCube1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.4, 0.5, -3)
+mesh = SubResource("s7")
+material_override = SubResource("s6")
+
+[node name="RigOmni" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 3.5, 0)
+light_color = Color(1, 0.72, 0.35, 1)
+light_energy = 4.0
+omni_range = 10.0
+
+[node name="RigSpot" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 4.5, 2)
+rotation = Vector3(0.9, 0.3, 0)
+light_color = Color(0.3, 0.8, 0.7, 1)
+light_energy = 5.0
+spot_range = 12.0
+
+[node name="RigLabel" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 4.6, 2)
+text = "light rig sample: omni amber + spot teal"
+override_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.0, 9.5)
+rotation = Vector3(-0.02, 0, 0)
+fov = 70.0

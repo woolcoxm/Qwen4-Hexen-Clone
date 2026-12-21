@@ -158,6 +158,21 @@ Version ledger note: BUILD slot now tracks milestone index (M2 → v0.0.0.2.x).
 - Toolchain facts: Blender 5.3.1 headless + glTF addon confirmed working here; Godot 4.8 imports
   the exports without warnings.
 
+### M3b — Art/VFX vertical slice pass 1 ✅ (2026-12-21)
+
+- **Style guide scene** (`scenes/tools/style_guide.tscn`, captured `m3_style_guide.png`): six-realm
+  palette swatches, 1.8 m player capsule + 1 m metro cube scale reference (1 unit = 1 m), omni/spot
+  light-rig sample. Known limitation: upper swatch rows need board-layout polish — folded into M3c.
+- **Orchard atmosphere pass** (`m3_orchard_slice.png`, vision-verified): simple fog (density/depth
+  curve probed against this Godot build's real property names), subtle glow, three additive god-ray
+  shaft planes, spore-drift + water-mist GPUParticles3D layers in group `fx_env` scaled by preset
+  particle tier, scrolling-caustics water shader (`water_surface.gdshader` + orchard water texture).
+- **Enemy animation stubs** in BaseEnemy: procedural sway (torso bob, hound leg scuttle, wailer bell
+  sway) until M6 Blender rigs replace them.
+- Lesson logged: Godot `PlaneMesh` is **horizontal by default** — vertical quads need +90° X rotation
+  (bit me on shafts and swatch boards).
+- Smoke still 102/102 PASS, zero errors; all capture runs exit-clean.
+
 ## Next up — M3 (Art/VFX vertical slice)
 
 Blender-headless pipeline proof (`tools/gen_props.py` first kit batch toward the ~200-prop plan),

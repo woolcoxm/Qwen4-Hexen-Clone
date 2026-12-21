@@ -76,6 +76,37 @@ func _physics_process(delta: float) -> void:
 		State.STAGGER:
 			_tick_stagger(delta)
 	_state_physics(delta)
+	_animate_visuals()
+
+
+## Pre-rig procedural animation stubs (era-acceptable limb sway); Blender rigs
+## replace these in M6+ per the brief's animation pipeline.
+func _animate_visuals() -> void:
+	if state == State.DEAD:
+		return
+	var moving := Vector2(velocity.x, velocity.z).length() > 0.4
+	var t := _bob_phase
+	if str(data.get("move_type", "ground")) == "float":
+		var bell := get_node_or_null("Bell") as Node3D
+		if bell != null:
+			bell.rotation.z = sin(t * 1.7) * 0.12
+		for i in range(1, 4):
+			var veil := get_node_or_null("Veil%d" % i) as Node3D
+			if veil != null:
+				veil.rotation.x = sin(t * 2.3 + float(i)) * 0.25
+	elif float(data.get("leap_force", 0.0)) > 0.0:
+		var body := get_node_or_null("Body") as Node3D
+		if body != null and moving:
+			body.rotation.x = 0.12 + sin(t * 6.0) * 0.08
+		for leg_name in ["LegFL", "LegFR", "LegBL", "LegBR"]:
+			var leg := get_node_or_null(leg_name) as Node3D
+			if leg != null and moving:
+				leg.rotation.x = sin(t * 9.0 + float(leg_name.hash() % 4)) * 0.5
+	else:
+		var torso := get_node_or_null("Torso") as Node3D
+		if torso != null and moving:
+			torso.rotation.z = sin(t * 4.0) * 0.06
+			torso.rotation.x = 0.3 + sin(t * 4.0) * 0.04
 
 
 func _state_physics(delta: float) -> void:

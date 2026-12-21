@@ -1,7 +1,9 @@
-[gd_scene load_steps=54 format=3]
+[gd_scene load_steps=60 format=3]
 
 [ext_resource type="Script" path="res://scripts/interact/portal_door.gd" id="1_portal"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="ShaderMaterial" path="res://scenes/materials/mat_water_orchard.tres" id="w_water"]
+[ext_resource type="Texture2D" path="res://assets/textures/tex_vfx_shaft_128x256.png" id="x_shaft"]
 [ext_resource type="ShaderMaterial" path="res://scenes/materials/mat_orchard_rotstone.tres" id="m_moss"]
 [ext_resource type="ShaderMaterial" path="res://scenes/materials/mat_orchard_rotstone.tres" id="m_ash"]
 [ext_resource type="ShaderMaterial" path="res://scenes/materials/mat_orchard_rotwood.tres" id="m_planks"]
@@ -16,6 +18,13 @@
 background_mode = 0
 background_color = Color(0.02, 0.05, 0.05, 1)
 ambient_light_energy = 0.5
+fog_enabled = true
+fog_light_color = Color(0.06, 0.13, 0.12, 1)
+fog_density = 0.045
+fog_depth_begin = 6.0
+fog_depth_end = 72.0
+fog_sky_affect = 0.3
+glow_enabled = true
 
 [sub_resource type="StandardMaterial3D" id="mat_stone_moss"]
 albedo_color = Color(0.36, 0.4, 0.33, 1)
@@ -161,6 +170,36 @@ size = Vector3(2.6, 0.4, 0.5)
 [sub_resource type="BoxMesh" id="mesh_portal_panel"]
 size = Vector3(1.6, 2.4, 0.15)
 
+[sub_resource type="PlaneMesh" id="mesh_shaft"]
+size = Vector2(2.4, 5)
+
+[sub_resource type="StandardMaterial3D" id="mat_shaft"]
+albedo_color = Color(1, 1, 1, 1)
+albedo_texture = ExtResource("x_shaft")
+transparency = 1
+blend_mode = 1
+emission_enabled = true
+emission = Color(0.75, 1.0, 0.85, 1)
+cull_mode = 2
+
+[sub_resource type="ParticleProcessMaterial" id="ppm_spore"]
+lifetime = 6.0
+initial_velocity_min = 0.05
+initial_velocity_max = 0.25
+gravity = Vector3(0, 0.12, 0)
+scale_min = 0.06
+scale_max = 0.12
+color = Color(0.6, 0.8, 0.3, 0.75)
+
+[sub_resource type="ParticleProcessMaterial" id="ppm_mist"]
+lifetime = 8.0
+initial_velocity_min = 0.05
+initial_velocity_max = 0.2
+gravity = Vector3(0.12, 0, 0)
+scale_min = 0.5
+scale_max = 0.9
+color = Color(0.55, 0.8, 0.75, 0.45)
+
 [node name="OrchardBlockout" type="Node3D"]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
@@ -199,7 +238,7 @@ material_override = ExtResource("m_ash")
 [node name="Water" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.475, 0)
 mesh = SubResource("mesh_water")
-material_override = SubResource("mat_water")
+material_override = ExtResource("w_water")
 
 [node name="WallNorth" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, -43.5)
@@ -587,12 +626,56 @@ material_override = ExtResource("m_moss")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, -0.9, 6)
 
 [node name="Ashkin2" parent="." instance=ExtResource("e_ash")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 34)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 30)
 
 [node name="Hound1" parent="." instance=ExtResource("e_hnd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.9, 14)
 
 [node name="Wailer1" parent="." instance=ExtResource("e_wal")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.9, 10)
+[node name="LightShafts" type="Node3D" parent="."]
+
+[node name="Shaft1" type="MeshInstance3D" parent="LightShafts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.4, -12.5)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("mesh_shaft")
+material_override = SubResource("mat_shaft")
+
+[node name="Shaft2" type="MeshInstance3D" parent="LightShafts"]
+transform = Transform3D(1.4, 0, 0, 0, 1.25, 0, 0, 0, 1, -6, 2.8, 20)
+rotation = Vector3(1.5708, 0.4, 0)
+mesh = SubResource("mesh_shaft")
+material_override = SubResource("mat_shaft")
+
+[node name="Shaft3" type="MeshInstance3D" parent="LightShafts"]
+transform = Transform3D(1.4, 0, 0, 0, 1.25, 0, 0, 0, 1, 6, 2.8, 8)
+rotation = Vector3(1.5708, -0.3, 0)
+mesh = SubResource("mesh_shaft")
+material_override = SubResource("mat_shaft")
+
+[node name="SporeDrift1" type="GPUParticles3D" groups=["fx_env"] parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, -1, 16)
+emitting = true
+amount = 26
+process_material = SubResource("ppm_spore")
+
+[node name="SporeDrift2" type="GPUParticles3D" groups=["fx_env"] parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, -1, 8)
+emitting = true
+amount = 26
+process_material = SubResource("ppm_spore")
+
+[node name="Mist1" type="GPUParticles3D" groups=["fx_env"] parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.2, 18)
+emitting = true
+amount = 18
+process_material = SubResource("ppm_mist")
+
+[node name="Mist2" type="GPUParticles3D" groups=["fx_env"] parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, -1.2, 4)
+emitting = true
+amount = 18
+process_material = SubResource("ppm_mist")
+
 [node name="Player" parent="." instance=ExtResource("2_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 38)

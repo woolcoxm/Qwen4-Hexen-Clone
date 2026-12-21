@@ -47,13 +47,13 @@ var PRESETS := {
 ## Preset render policies: which lamp lights survive and whether directional
 ## shadows render. Applied at runtime by _apply_render_policy().
 const PRESET_RENDER := {
-	"Potato": {"lamp_lights": false, "shadows": false},
-	"Low": {"lamp_lights": false, "shadows": false},
-	"Medium": {"lamp_lights": true, "shadows": true},
-	"High": {"lamp_lights": true, "shadows": true},
-	"Ultra": {"lamp_lights": true, "shadows": true},
-	"Cinematic": {"lamp_lights": true, "shadows": true},
-	"Retro": {"lamp_lights": true, "shadows": false},
+	"Potato": {"lamp_lights": false, "shadows": false, "particles": 0.35},
+	"Low": {"lamp_lights": false, "shadows": false, "particles": 0.6},
+	"Medium": {"lamp_lights": true, "shadows": true, "particles": 1.0},
+	"High": {"lamp_lights": true, "shadows": true, "particles": 1.0},
+	"Ultra": {"lamp_lights": true, "shadows": true, "particles": 1.0},
+	"Cinematic": {"lamp_lights": true, "shadows": true, "particles": 1.0},
+	"Retro": {"lamp_lights": true, "shadows": false, "particles": 0.6},
 }
 
 const SOFTWARE_ADAPTER_MARKERS := ["llvmpipe", "softpipe", "swiftshader"]
@@ -111,9 +111,17 @@ func _apply_render_policy() -> void:
 	# Render scale (huge win on software rasterizers).
 	if get_tree() != null and get_tree().root != null:
 		get_tree().root.content_scale_factor = float(get_option(SETTINGS_PREFIX + "render_scale"))
-	var policy: Dictionary = PRESET_RENDER.get(current_preset, {"lamp_lights": true, "shadows": true})
+	var policy: Dictionary = PRESET_RENDER.get(current_preset, {"lamp_lights": true, "shadows": true, "particles": 1.0})
 	if get_tree() == null or get_tree().current_scene == null:
 		return
+	# Particle quality tiers (brief §7): scale env particle amounts by preset.
+	var factor := float(policy.get("particles", 1.0))
+	for pnode in get_tree().get_nodes_in_group("fx_env"):
+		if pnode is GPUParticles3D:
+			var gp := pnode as GPUParticles3D
+			if not gp.has_meta("base_amount"):
+				gp.set_meta("base_amount", gp.amount)
+			gp.amount = int(float(gp.get_meta("base_amount")) * factor)
 	var stack: Array[Node] = [get_tree().current_scene]
 	while not stack.is_empty():
 		var node: Node = stack.pop_back()

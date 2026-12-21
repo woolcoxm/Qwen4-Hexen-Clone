@@ -49,7 +49,10 @@ LODs LOD0/1/2 for characters and large props.
 | HUD vial SVG frames + fills | assets/svg/hud/*, tex_hud_*_fill_32x64.png | ui | final-placeholder | SVG source of truth; clipped vertical fill |
 | Prop kit v1: 6 props × hub/orchard | assets/models/props/prop_*_{hub,orchard}.glb | prop blockout | blockout | Blender-headless tools/gen_props.py; 36–514 tris chunky era shapes; `-col` proxies inside each glb; LOD1/2 + textures in M3b |
 | PropScatter tooling | scripts/core/prop_scatter.gd | tool | working | deterministic seeded scatter, ray ground-snap, StaticBody wrap with AABB collision from `-col` proxy (hidden after wrap) |
-| M3 scatter screenshots | docs/screenshots/m3_props_{hub,orchard}.png | reference | — | kit placement + materials vision-verified per biome |
+| Style guide reference scene | scenes/tools/style_guide.tscn | tool/reference | functional | palettes + scale + light rig verified on camera; swatch board layout polish queued with M3c |
+| Orchard atmosphere set | fog/glow env, 3 shaft planes, 4 fx_env particle layers, water_surface.gdshader + tex_orchard_water_256 | vfx/material | final-placeholder | god-ray shafts + fog vision-verified in m3_orchard_slice.png |
+| Light shaft gradient texture | assets/textures/tex_vfx_shaft_128x256.png | texture | final-placeholder | additive-blend vertical gradient |
+| M3 screenshots | docs/screenshots/m3_{style_guide,orchard_slice,props_hub,props_orchard}.png | reference | — | vision-reviewed; PlaneMesh-horizontal lesson logged |
 | M2 verification screenshots | docs/screenshots/m2_*.png (3) | reference | — | wedge direction + combat tableau vision-verified |
 
 ## Prop library plan (~200, M3)
