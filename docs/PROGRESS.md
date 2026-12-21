@@ -146,6 +146,6 @@ Version ledger note: BUILD slot now tracks milestone index (M2 → v0.0.0.2.x).
 
 ## Next up — M3 (Art/VFX vertical slice)
 
-Wardbreaker full kit (shield-bash gauntlet, greathammer, chain-flail + Breaking Oath ultimate),
-BaseEnemy + Ashkin / Hollow Hound / Wailer, damage/health/stagger, hit-stop + camera juice,
-HUD v1 (ember vials, ammo/charge), line-based dev console, directional damage indicators.
+Blender-headless pipeline proof (`tools/gen_props.py` first kit batch toward the ~200-prop plan),
+Orchard slice with final materials/lighting/fog/particles, animated enemy pass, graphics settings
+menu v1, style-guide screenshot verification before any further realm art.
