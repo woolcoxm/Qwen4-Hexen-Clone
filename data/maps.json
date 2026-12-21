@@ -1,0 +1,18 @@
+{
+	"maps": [
+		{
+			"id": "hub_lantern_spire",
+			"scene": "res://scenes/hub/lantern_spire.tscn",
+			"realm": "hub",
+			"name": "The Lantern Spire",
+			"spawns": ["hub_center", "hub_from_orchard"]
+		},
+		{
+			"id": "orchard_blockout",
+			"scene": "res://scenes/realms/orchard_blockout.tscn",
+			"realm": "drowned_orchard",
+			"name": "Drowned Orchard — Blockout Slice",
+			"spawns": ["orchard_entry", "hub_gate"]
+		}
+	]
+}

@@ -1,0 +1,600 @@
+[gd_scene load_steps=41 format=3]
+
+[ext_resource type="Script" path="res://scripts/interact/portal_door.gd" id="1_portal"]
+[ext_resource type="Script" path="res://scripts/interact/base_interactable.gd" id="2_baseint"]
+[ext_resource type="Script" path="res://scripts/interact/lantern_shrine.gd" id="3_shrine"]
+[ext_resource type="Script" path="res://scripts/interact/npc_stub.gd" id="4_npc"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="5_player"]
+
+[sub_resource type="Environment" id="env_hub"]
+background_mode = 0
+background_color = Color(0.028, 0.036, 0.085, 1)
+ambient_light_energy = 0.55
+
+[sub_resource type="StandardMaterial3D" id="mat_stone"]
+albedo_color = Color(0.42, 0.4, 0.37, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="mat_stone_dark"]
+albedo_color = Color(0.28, 0.27, 0.3, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="mat_wood"]
+albedo_color = Color(0.32, 0.22, 0.14, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="mat_brass"]
+albedo_color = Color(0.62, 0.47, 0.2, 1)
+metallic = 0.85
+roughness = 0.4
+
+[sub_resource type="StandardMaterial3D" id="mat_flame"]
+albedo_color = Color(1, 0.55, 0.15, 1)
+emission_enabled = true
+emission = Color(1, 0.6, 0.2, 1)
+
+[sub_resource type="StandardMaterial3D" id="mat_lamp"]
+albedo_color = Color(1, 0.8, 0.45, 1)
+emission_enabled = true
+emission = Color(1, 0.75, 0.4, 1)
+
+[sub_resource type="StandardMaterial3D" id="mat_gate_orchard"]
+albedo_color = Color(0.04, 0.16, 0.15, 1)
+emission_enabled = true
+emission = Color(0.1, 0.85, 0.7, 1)
+
+[sub_resource type="StandardMaterial3D" id="mat_gate_archive"]
+albedo_color = Color(0.2, 0.08, 0.02, 1)
+emission_enabled = true
+emission = Color(1, 0.45, 0.1, 1)
+
+[sub_resource type="StandardMaterial3D" id="mat_gate_tundra"]
+albedo_color = Color(0.08, 0.14, 0.2, 1)
+emission_enabled = true
+emission = Color(0.55, 0.85, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="mat_gate_vineyard"]
+albedo_color = Color(0.18, 0.03, 0.06, 1)
+emission_enabled = true
+emission = Color(0.9, 0.15, 0.25, 1)
+
+[sub_resource type="StandardMaterial3D" id="mat_gate_crown"]
+albedo_color = Color(0.12, 0.05, 0.2, 1)
+emission_enabled = true
+emission = Color(0.65, 0.25, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="mat_npc_cloth"]
+albedo_color = Color(0.35, 0.3, 0.42, 1)
+roughness = 0.9
+
+[sub_resource type="BoxShape3D" id="shape_floor"]
+size = Vector3(42, 1, 42)
+
+[sub_resource type="BoxShape3D" id="shape_wall_ns"]
+size = Vector3(42, 6, 1)
+
+[sub_resource type="BoxShape3D" id="shape_wall_ew"]
+size = Vector3(1, 6, 42)
+
+[sub_resource type="CylinderShape3D" id="shape_dais"]
+radius = 4.0
+height = 0.4
+
+[sub_resource type="BoxShape3D" id="shape_gate"]
+size = Vector3(2.8, 4.4, 0.5)
+
+[sub_resource type="BoxShape3D" id="shape_forge"]
+size = Vector3(2.2, 1.4, 1.6)
+
+[sub_resource type="CylinderShape3D" id="shape_pedestal"]
+radius = 0.8
+height = 1.2
+
+[sub_resource type="CapsuleShape3D" id="shape_npc"]
+radius = 0.35
+height = 1.8
+
+[sub_resource type="BoxMesh" id="mesh_floor"]
+size = Vector3(42, 1, 42)
+
+[sub_resource type="BoxMesh" id="mesh_wall_ns"]
+size = Vector3(42, 6, 1)
+
+[sub_resource type="BoxMesh" id="mesh_wall_ew"]
+size = Vector3(1, 6, 42)
+
+[sub_resource type="CylinderMesh" id="mesh_dais"]
+bottom_radius = 4.0
+top_radius = 4.0
+height = 0.4
+radial_segments = 18
+
+[sub_resource type="CylinderMesh" id="mesh_brazier"]
+bottom_radius = 0.35
+top_radius = 0.55
+height = 1.0
+radial_segments = 12
+
+[sub_resource type="SphereMesh" id="mesh_flame"]
+radius = 0.28
+rings = 6
+radial_segments = 10
+
+[sub_resource type="BoxMesh" id="mesh_post"]
+size = Vector3(0.16, 3.4, 0.16)
+
+[sub_resource type="BoxMesh" id="mesh_lamp"]
+size = Vector3(0.34, 0.34, 0.34)
+
+[sub_resource type="BoxMesh" id="mesh_gate_door"]
+size = Vector3(2.6, 4.2, 0.18)
+
+[sub_resource type="BoxMesh" id="mesh_pillar"]
+size = Vector3(0.55, 5.2, 1.1)
+
+[sub_resource type="BoxMesh" id="mesh_lintel"]
+size = Vector3(4.8, 0.9, 1.1)
+
+[sub_resource type="BoxMesh" id="mesh_forge"]
+size = Vector3(2.2, 1.1, 1.4)
+
+[sub_resource type="CylinderMesh" id="mesh_pedestal"]
+bottom_radius = 0.7
+top_radius = 0.6
+height = 0.9
+radial_segments = 12
+
+[sub_resource type="CapsuleMesh" id="mesh_npc"]
+radius = 0.35
+height = 1.8
+
+[node name="LanternSpire" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("env_hub")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.85, 0.55, 0)
+light_color = Color(0.55, 0.62, 0.9, 1)
+light_energy = 0.6
+
+[node name="SpawnPoints" type="Node3D" parent="."]
+
+[node name="hub_center" type="Node3D" parent="SpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 14)
+
+[node name="hub_from_orchard" type="Node3D" parent="SpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0.05, -17)
+
+[node name="Floor" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("shape_floor")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+mesh = SubResource("mesh_floor")
+material_override = SubResource("mat_stone")
+
+[node name="WallNorth" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -20.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WallNorth"]
+shape = SubResource("shape_wall_ns")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="WallNorth"]
+mesh = SubResource("mesh_wall_ns")
+material_override = SubResource("mat_stone_dark")
+
+[node name="WallSouth" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 20.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WallSouth"]
+shape = SubResource("shape_wall_ns")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="WallSouth"]
+mesh = SubResource("mesh_wall_ns")
+material_override = SubResource("mat_stone_dark")
+
+[node name="WallEast" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.5, 3, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WallEast"]
+shape = SubResource("shape_wall_ew")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="WallEast"]
+mesh = SubResource("mesh_wall_ew")
+material_override = SubResource("mat_stone_dark")
+
+[node name="WallWest" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.5, 3, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WallWest"]
+shape = SubResource("shape_wall_ew")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="WallWest"]
+mesh = SubResource("mesh_wall_ew")
+material_override = SubResource("mat_stone_dark")
+
+[node name="Dais" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Dais"]
+shape = SubResource("shape_dais")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Dais"]
+mesh = SubResource("mesh_dais")
+material_override = SubResource("mat_stone")
+
+[node name="Brazier" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+
+[node name="Bowl" type="MeshInstance3D" parent="Brazier"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("mesh_brazier")
+material_override = SubResource("mat_brass")
+
+[node name="Flame" type="MeshInstance3D" parent="Brazier"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+mesh = SubResource("mesh_flame")
+material_override = SubResource("mat_flame")
+
+[node name="FlameLight" type="OmniLight3D" parent="Brazier"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+light_color = Color(1, 0.66, 0.32, 1)
+light_energy = 5.0
+omni_range = 18.0
+
+[node name="LanternPostNE" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, -7)
+
+[node name="Pole" type="MeshInstance3D" parent="LanternPostNE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+mesh = SubResource("mesh_post")
+material_override = SubResource("mat_wood")
+
+[node name="Lamp" type="MeshInstance3D" parent="LanternPostNE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 0)
+mesh = SubResource("mesh_lamp")
+material_override = SubResource("mat_lamp")
+
+[node name="LampLight" type="OmniLight3D" parent="LanternPostNE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 0)
+light_color = Color(1, 0.72, 0.35, 1)
+light_energy = 1.8
+omni_range = 10.0
+
+[node name="LanternPostNW" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, -7)
+
+[node name="Pole" type="MeshInstance3D" parent="LanternPostNW"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+mesh = SubResource("mesh_post")
+material_override = SubResource("mat_wood")
+
+[node name="Lamp" type="MeshInstance3D" parent="LanternPostNW"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 0)
+mesh = SubResource("mesh_lamp")
+material_override = SubResource("mat_lamp")
+
+[node name="LampLight" type="OmniLight3D" parent="LanternPostNW"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 0)
+light_color = Color(1, 0.72, 0.35, 1)
+light_energy = 1.8
+omni_range = 10.0
+
+[node name="LanternPostSE" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 7)
+
+[node name="Pole" type="MeshInstance3D" parent="LanternPostSE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+mesh = SubResource("mesh_post")
+material_override = SubResource("mat_wood")
+
+[node name="Lamp" type="MeshInstance3D" parent="LanternPostSE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 0)
+mesh = SubResource("mesh_lamp")
+material_override = SubResource("mat_lamp")
+
+[node name="LampLight" type="OmniLight3D" parent="LanternPostSE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 0)
+light_color = Color(1, 0.72, 0.35, 1)
+light_energy = 1.8
+omni_range = 10.0
+
+[node name="LanternPostSW" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, 7)
+
+[node name="Pole" type="MeshInstance3D" parent="LanternPostSW"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+mesh = SubResource("mesh_post")
+material_override = SubResource("mat_wood")
+
+[node name="Lamp" type="MeshInstance3D" parent="LanternPostSW"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 0)
+mesh = SubResource("mesh_lamp")
+material_override = SubResource("mat_lamp")
+
+[node name="LampLight" type="OmniLight3D" parent="LanternPostSW"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 0)
+light_color = Color(1, 0.72, 0.35, 1)
+light_energy = 1.8
+omni_range = 10.0
+
+[node name="GateOrchard" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0, -19.55)
+
+[node name="Portal" type="Area3D" parent="GateOrchard"]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("1_portal")
+prompt_text = "Enter — The Drowned Orchard"
+target_scene_path = "res://scenes/realms/orchard_blockout.tscn"
+target_spawn = "orchard_entry"
+required_flag = ""
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GateOrchard/Portal"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+shape = SubResource("shape_gate")
+
+[node name="DoorMesh" type="MeshInstance3D" parent="GateOrchard/Portal"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+mesh = SubResource("mesh_gate_door")
+material_override = SubResource("mat_gate_orchard")
+
+[node name="Frame" type="Node3D" parent="GateOrchard"]
+
+[node name="PillarL" type="MeshInstance3D" parent="GateOrchard/Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.85, 2.6, 0)
+mesh = SubResource("mesh_pillar")
+material_override = SubResource("mat_stone_dark")
+
+[node name="PillarR" type="MeshInstance3D" parent="GateOrchard/Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.85, 2.6, 0)
+mesh = SubResource("mesh_pillar")
+material_override = SubResource("mat_stone_dark")
+
+[node name="Lintel" type="MeshInstance3D" parent="GateOrchard/Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.5, 0)
+mesh = SubResource("mesh_lintel")
+material_override = SubResource("mat_stone_dark")
+
+[node name="GateArchive" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -19.55)
+
+[node name="Portal" type="Area3D" parent="GateArchive"]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("1_portal")
+prompt_text = "The Cinder Archive"
+target_scene_path = ""
+target_spawn = ""
+required_flag = "hub:gate_archive_open"
+locked_prompt = "Valtessa's seal holds fast."
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GateArchive/Portal"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+shape = SubResource("shape_gate")
+
+[node name="DoorMesh" type="MeshInstance3D" parent="GateArchive/Portal"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+mesh = SubResource("mesh_gate_door")
+material_override = SubResource("mat_gate_archive")
+
+[node name="Frame" type="Node3D" parent="GateArchive"]
+
+[node name="PillarL" type="MeshInstance3D" parent="GateArchive/Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.85, 2.6, 0)
+mesh = SubResource("mesh_pillar")
+material_override = SubResource("mat_stone_dark")
+
+[node name="PillarR" type="MeshInstance3D" parent="GateArchive/Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.85, 2.6, 0)
+mesh = SubResource("mesh_pillar")
+material_override = SubResource("mat_stone_dark")
+
+[node name="Lintel" type="MeshInstance3D" parent="GateArchive/Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.5, 0)
+mesh = SubResource("mesh_lintel")
+material_override = SubResource("mat_stone_dark")
+
+[node name="GateTundra" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -19.55)
+
+[node name="Portal" type="Area3D" parent="GateTundra"]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("1_portal")
+prompt_text = "The Glass Tundra"
+target_scene_path = ""
+target_spawn = ""
+required_flag = "hub:gate_tundra_open"
+locked_prompt = "Orrin Hale's mirror-seam refuses you."
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GateTundra/Portal"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+shape = SubResource("shape_gate")
+
+[node name="DoorMesh" type="MeshInstance3D" parent="GateTundra/Portal"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+mesh = SubResource("mesh_gate_door")
+material_override = SubResource("mat_gate_tundra")
+
+[node name="Frame" type="Node3D" parent="GateTundra"]
+
+[node name="PillarL" type="MeshInstance3D" parent="GateTundra/Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.85, 2.6, 0)
+mesh = SubResource("mesh_pillar")
+material_override = SubResource("mat_stone_dark")
+
+[node name="PillarR" type="MeshInstance3D" parent="GateTundra/Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.85, 2.6, 0)
+mesh = SubResource("mesh_pillar")
+material_override = SubResource("mat_stone_dark")
+
+[node name="Lintel" type="MeshInstance3D" parent="GateTundra/Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.5, 0)
+mesh = SubResource("mesh_lintel")
+material_override = SubResource("mat_stone_dark")
+
+[node name="GateVineyard" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -19.55)
+
+[node name="Portal" type="Area3D" parent="GateVineyard"]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("1_portal")
+prompt_text = "The Bone Vineyard"
+target_scene_path = ""
+target_spawn = ""
+required_flag = "hub:gate_vineyard_open"
+locked_prompt = "Sylk's thorn-seal bars the way."
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GateVineyard/Portal"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+shape = SubResource("shape_gate")
+
+[node name="DoorMesh" type="MeshInstance3D" parent="GateVineyard/Portal"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+mesh = SubResource("mesh_gate_door")
+material_override = SubResource("mat_gate_vineyard")
+
+[node name="Frame" type="Node3D" parent="GateVineyard"]
+
+[node name="PillarL" type="MeshInstance3D" parent="GateVineyard/Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.85, 2.6, 0)
+mesh = SubResource("mesh_pillar")
+material_override = SubResource("mat_stone_dark")
+
+[node name="PillarR" type="MeshInstance3D" parent="GateVineyard/Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.85, 2.6, 0)
+mesh = SubResource("mesh_pillar")
+material_override = SubResource("mat_stone_dark")
+
+[node name="Lintel" type="MeshInstance3D" parent="GateVineyard/Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.5, 0)
+mesh = SubResource("mesh_lintel")
+material_override = SubResource("mat_stone_dark")
+
+[node name="GateCrown" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, -19.55)
+
+[node name="Portal" type="Area3D" parent="GateCrown"]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("1_portal")
+prompt_text = "The Hollow Crown"
+target_scene_path = ""
+target_spawn = ""
+required_flag = "hub:gate_crown_open"
+locked_prompt = "Ysmara's void-seam is final."
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GateCrown/Portal"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+shape = SubResource("shape_gate")
+
+[node name="DoorMesh" type="MeshInstance3D" parent="GateCrown/Portal"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+mesh = SubResource("mesh_gate_door")
+material_override = SubResource("mat_gate_crown")
+
+[node name="Frame" type="Node3D" parent="GateCrown"]
+
+[node name="PillarL" type="MeshInstance3D" parent="GateCrown/Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.85, 2.6, 0)
+mesh = SubResource("mesh_pillar")
+material_override = SubResource("mat_stone_dark")
+
+[node name="PillarR" type="MeshInstance3D" parent="GateCrown/Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.85, 2.6, 0)
+mesh = SubResource("mesh_pillar")
+material_override = SubResource("mat_stone_dark")
+
+[node name="Lintel" type="MeshInstance3D" parent="GateCrown/Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.5, 0)
+mesh = SubResource("mesh_lintel")
+material_override = SubResource("mat_stone_dark")
+
+[node name="Forge" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0, -6)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Forge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+shape = SubResource("shape_forge")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Forge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+mesh = SubResource("mesh_forge")
+material_override = SubResource("mat_stone_dark")
+
+[node name="ForgeArea" type="Area3D" parent="Forge"]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("2_baseint")
+prompt_text = "Forge — ember-shard weapon upgrades arrive in M4"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Forge/ForgeArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("shape_forge")
+
+[node name="Shrine" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0.45, -6)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Shrine"]
+shape = SubResource("shape_pedestal")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Shrine"]
+mesh = SubResource("mesh_pedestal")
+material_override = SubResource("mat_stone")
+
+[node name="ShrineFlame" type="MeshInstance3D" parent="Shrine"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+mesh = SubResource("mesh_flame")
+material_override = SubResource("mat_lamp")
+
+[node name="ShrineLight" type="OmniLight3D" parent="Shrine"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+light_color = Color(1, 0.8, 0.45, 1)
+light_energy = 2.2
+omni_range = 9.0
+
+[node name="ShrineArea" type="Area3D" parent="Shrine"]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("3_shrine")
+prompt_text = "Rest at the Lantern Shrine — saves and heals"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Shrine/ShrineArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("shape_pedestal")
+
+[node name="NpcWickswen" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, 8)
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("4_npc")
+prompt_text = "Talk"
+npc_name = "Wickswen the Lamplighter"
+dialogue_lines = "The lanterns do not die, child. They wait.\nWhen the five seals fail, they will wait for *you*.\nMind the orchard gate — Marrowmere's eels nest in the shallow water."
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NpcWickswen"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("shape_npc")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NpcWickswen"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+mesh = SubResource("mesh_npc")
+material_override = SubResource("mat_npc_cloth")
+
+[node name="NpcCasimir" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 12)
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("4_npc")
+prompt_text = "Talk"
+npc_name = "Brother Casimir, Archivist of the Spire"
+dialogue_lines = "Every realm was a garden once. The Regents called it hollowing; I call it theft.\nThe Archive remembers what the sky forgot.\nBring me ember-shards and I will show you what Valtessa buried."
+
+[node name="Player" parent="." instance=ExtResource("5_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 14)

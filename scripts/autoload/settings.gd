@@ -1,0 +1,112 @@
+extends Node
+## Settings — runtime options with persistence (SQLite via SaveManager) and
+## presets. M1 covers volumes/FOV/bob/sensitivity; the full §9 option suite
+## lands in M11. Side effects are applied immediately on change.
+
+signal preset_applied(preset_name: String)
+
+const SETTINGS_PREFIX := "settings/"
+
+var options: Dictionary = {}
+
+var DEFAULTS := {
+	# audio (linear 0..1)
+	SETTINGS_PREFIX + "master_volume": 0.8,
+	SETTINGS_PREFIX + "music_volume": 0.7,
+	SETTINGS_PREFIX + "sfx_volume": 0.9,
+	SETTINGS_PREFIX + "ambient_volume": 0.8,
+	SETTINGS_PREFIX + "ui_volume": 0.8,
+	# video
+	SETTINGS_PREFIX + "vsync": true,
+	SETTINGS_PREFIX + "fps_cap": 0,           # 0 = uncapped
+	SETTINGS_PREFIX + "fov_base": 75.0,
+	SETTINGS_PREFIX + "render_scale": 1.0,
+	SETTINGS_PREFIX + "vsync_quality_preset": "High",
+	# gameplay / feel
+	SETTINGS_PREFIX + "mouse_sensitivity": 1.0,
+	SETTINGS_PREFIX + "invert_y": false,
+	SETTINGS_PREFIX + "head_bob": true,
+	# hud / accessibility
+	SETTINGS_PREFIX + "show_fps": false,
+	SETTINGS_PREFIX + "reduce_screen_shake": false,
+	SETTINGS_PREFIX + "gore": true,
+}
+
+## Preset stubs — full definitions in M11. Keys not listed keep current value.
+var PRESETS := {
+	"Potato": {},
+	"Low": {},
+	"Medium": {},
+	"High": {},
+	"Ultra": {},
+	"Cinematic": {},
+	"Retro": {},
+}
+
+
+func _ready() -> void:
+	options = DEFAULTS.duplicate(true)
+	load_from_db()
+	apply_all()
+
+
+func has_setting(key: String) -> bool:
+	return options.has(key)
+
+
+func get_option(key: String, fallback: Variant = null) -> Variant:
+	return options.get(key, DEFAULTS.get(key, fallback))
+
+
+func set_option(key: String, value: Variant) -> void:
+	options[key] = value
+	SaveManager.save_setting(key, value)
+	_apply_side_effect(key)
+	EventBus.settings_changed.emit(key, value)
+
+
+func apply_preset(preset_name: String) -> void:
+	var preset: Dictionary = PRESETS.get(preset_name, {})
+	for key in preset:
+		options[key] = preset[key]
+		SaveManager.save_setting(key, preset[key])
+		_apply_side_effect(key)
+		EventBus.settings_changed.emit(key, preset[key])
+	preset_applied.emit(preset_name)
+
+
+func load_from_db() -> void:
+	var stored: Dictionary = SaveManager.load_settings()
+	for key in stored:
+		options[key] = stored[key]
+
+
+func apply_all() -> void:
+	for key in options:
+		_apply_side_effect(key)
+
+
+func _apply_side_effect(key: String) -> void:
+	match key:
+		SETTINGS_PREFIX + "master_volume":
+			AudioManager.set_bus_volume_db("Master", _linear_to_db(get_option(key)))
+		SETTINGS_PREFIX + "music_volume":
+			AudioManager.set_bus_volume_db("Music", _linear_to_db(get_option(key)))
+		SETTINGS_PREFIX + "sfx_volume":
+			AudioManager.set_bus_volume_db("SFX", _linear_to_db(get_option(key)))
+		SETTINGS_PREFIX + "ambient_volume":
+			AudioManager.set_bus_volume_db("Ambient", _linear_to_db(get_option(key)))
+		SETTINGS_PREFIX + "ui_volume":
+			AudioManager.set_bus_volume_db("UI", _linear_to_db(get_option(key)))
+		SETTINGS_PREFIX + "vsync":
+			DisplayServer.window_set_vsync_mode(
+				DisplayServer.VSYNC_ENABLED if get_option(key) else DisplayServer.VSYNC_DISABLED)
+		SETTINGS_PREFIX + "fps_cap":
+			Engine.max_fps = int(get_option(key))
+		_:
+			pass  # gameplay options are pull-read by systems that use them
+
+
+func _linear_to_db(linear: float) -> float:
+	# 20 * log10(x) == ln(x) * 20 / ln(10)
+	return log(maxf(linear, 0.0001)) * 8.685889638065036

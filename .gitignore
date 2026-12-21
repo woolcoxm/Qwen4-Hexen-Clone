@@ -2,6 +2,9 @@
 .godot/
 *.translation
 
+# Project-local XDG data home for headless CLI runs (sandbox-friendly)
+.godot_data/
+
 # Exports / builds
 export/
 build/

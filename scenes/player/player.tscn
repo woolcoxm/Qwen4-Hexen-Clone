@@ -1,0 +1,45 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/player/player.gd" id="1_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="2_hud"]
+[ext_resource type="Script" path="res://scripts/interact/interactor.gd" id="3_interactor"]
+
+[sub_resource type="CapsuleShape3D" id="capsule_player"]
+radius = 0.35
+height = 1.8
+
+[sub_resource type="BoxMesh" id="mesh_viewmodel"]
+size = Vector3(0.1, 0.1, 0.4)
+
+[sub_resource type="StandardMaterial3D" id="mat_viewmodel"]
+albedo_color = Color(0.55, 0.5, 0.46, 1)
+roughness = 0.7
+emission_enabled = true
+emission = Color(0.2, 0.18, 0.16, 1)
+
+[node name="Player" type="CharacterBody3D" groups=["player"]]
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("1_player")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("capsule_player")
+
+[node name="CameraPivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.62, 0)
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot"]
+fov = 75.0
+
+[node name="Viewmodel" type="Node3D" parent="CameraPivot/Camera3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.36, -0.45, -0.65)
+
+[node name="ViewmodelMesh" type="MeshInstance3D" parent="CameraPivot/Camera3D/Viewmodel"]
+mesh = SubResource("mesh_viewmodel")
+material_override = SubResource("mat_viewmodel")
+
+[node name="Interactor" type="Node3D" parent="CameraPivot/Camera3D"]
+script = ExtResource("3_interactor")
+
+[node name="HUD" parent="." instance=ExtResource("2_hud")]
