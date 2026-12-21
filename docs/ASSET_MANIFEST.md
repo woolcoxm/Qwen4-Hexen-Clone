@@ -47,6 +47,9 @@ LODs LOD0/1/2 for characters and large props.
 | Death dissolve VFX | scenes/vfx/vfx_death_dissolve.tscn | vfx | final-placeholder | rising ash particles + glow flash |
 | Weapon VFX stubs ×4 | scenes/vfx/vfx_{bash,hammer,flail,oath}*.tscn | vfx | final-placeholder | ring mask tinted per weapon + burst + flash; identity layer per weapon |
 | HUD vial SVG frames + fills | assets/svg/hud/*, tex_hud_*_fill_32x64.png | ui | final-placeholder | SVG source of truth; clipped vertical fill |
+| Prop kit v1: 6 props × hub/orchard | assets/models/props/prop_*_{hub,orchard}.glb | prop blockout | blockout | Blender-headless tools/gen_props.py; 36–514 tris chunky era shapes; `-col` proxies inside each glb; LOD1/2 + textures in M3b |
+| PropScatter tooling | scripts/core/prop_scatter.gd | tool | working | deterministic seeded scatter, ray ground-snap, StaticBody wrap with AABB collision from `-col` proxy (hidden after wrap) |
+| M3 scatter screenshots | docs/screenshots/m3_props_{hub,orchard}.png | reference | — | kit placement + materials vision-verified per biome |
 | M2 verification screenshots | docs/screenshots/m2_*.png (3) | reference | — | wedge direction + combat tableau vision-verified |
 
 ## Prop library plan (~200, M3)

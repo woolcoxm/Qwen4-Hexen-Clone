@@ -35,6 +35,7 @@ func _ready() -> void:
 	_check_settings_roundtrip()
 	await _check_maps()
 	_check_player_scene()
+	_check_prop_kit()
 	await _check_movement()
 	await _check_combat()
 	await _check_enemies()
@@ -310,6 +311,43 @@ func _check_movement() -> void:
 			p0.z - player.global_position.z).length()
 	_ok(moved > 0.3, "synthetic W key drives player movement (%.2f m)" % moved)
 	player.free()
+
+
+func _check_prop_kit() -> void:
+	var dir := DirAccess.open("res://assets/models/props")
+	_ok(dir != null, "prop kit directory exists")
+	if dir == null:
+		return
+	var glbs: Array[String] = []
+	dir.list_dir_begin()
+	var entry := dir.get_next()
+	while entry != "":
+		if entry.ends_with(".glb"):
+			glbs.append("res://assets/models/props/" + entry)
+		entry = dir.get_next()
+	_ok(glbs.size() >= 12, "prop kit has at least 12 glb exports (%d)" % glbs.size())
+	if glbs.is_empty():
+		return
+	var packed := load(glbs[0]) as PackedScene
+	_ok(packed != null, "first prop glb imports in Godot: %s" % glbs[0].get_file())
+	if packed == null:
+		return
+	var inst := packed.instantiate()
+	_ok(inst != null and _count_nodes(inst) >= 2, "prop glb instantiates with mesh nodes")
+	if inst == null:
+		return
+	var has_col := _has_child_suffix(inst, "-col")
+	_ok(has_col, "prop carries a -col collision proxy node")
+	inst.free()
+
+
+func _has_child_suffix(node: Node, suffix: String) -> bool:
+	if node.name.ends_with(suffix):
+		return true
+	for child in node.get_children():
+		if _has_child_suffix(child, suffix):
+			return true
+	return false
 
 
 func _check_enemies() -> void:

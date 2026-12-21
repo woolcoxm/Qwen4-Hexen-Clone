@@ -144,6 +144,20 @@ synthetic-W movement check: 97/97 PASS, zero errors.
 
 Version ledger note: BUILD slot now tracks milestone index (M2 → v0.0.0.2.x).
 
+### M3a — Blender-headless pipeline proof ✅ (2026-12-21)
+
+- `tools/gen_props.py` runs under `blender --background --python`: builds era-chunky primitive
+  kits per prop, tints/jitters per biome palette, emits one `.glb` per prop with an embedded
+  `-col` convex proxy. First batch: lantern_post, brazier, crate, barrel, bookstack, rune_stele ×
+  {hub, orchard} = 12 glbs (36–514 tris each).
+- `scripts/core/prop_scatter.gd`: seeded scatter, ray ground-snap onto World geometry, StaticBody
+  wrapper with BoxShape collision derived from the proxy AABB; proxy hidden after wrap.
+- Godot side verified: smoke imports a kit glb headless (mesh nodes + `-col` presence checks),
+  `VESPERFALL_SCATTER=1` demos placements; captures `m3_props_hub/orchard.png` vision-reviewed —
+  kits read correctly in both biomes (one fix: wrapper bodies were never added to the scene).
+- Toolchain facts: Blender 5.3.1 headless + glTF addon confirmed working here; Godot 4.8 imports
+  the exports without warnings.
+
 ## Next up — M3 (Art/VFX vertical slice)
 
 Blender-headless pipeline proof (`tools/gen_props.py` first kit batch toward the ~200-prop plan),

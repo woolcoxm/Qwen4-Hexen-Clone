@@ -48,6 +48,8 @@ func _ready() -> void:
 		call_deferred("_demo_spawn")
 	if OS.get_environment("VESPERFALL_FREEZE_AI") == "1":
 		freeze_ai = true
+	if OS.get_environment("VESPERFALL_SCATTER") == "1":
+		call_deferred("_scatter_demo")
 	if OS.get_environment("VESPERFALL_SELFCHECK") == "1":
 		_selfcheck()
 	if OS.get_environment("VESPERFALL_HURT") == "1":
@@ -160,6 +162,53 @@ func _hurt_demo() -> void:
 	var player := get_tree().get_first_node_in_group("player") as Node3D
 	if player != null and player.has_method("request_damage"):
 		player.request_damage(18.0, player.global_transform.basis.x, null)
+
+
+func _scatter_demo() -> void:
+	# VESPERFALL_SCATTER=1: sprinkle the biome prop kit around the player for
+	# pipeline verification captures.
+	var root := get_tree().current_scene
+	if root == null:
+		return
+	var player := get_tree().get_first_node_in_group("player") as Node3D
+	if player == null:
+		return
+	var scene_path := str(get_tree().current_scene.scene_file_path) \
+			if get_tree().current_scene != null else ""
+	var biome := "orchard" if scene_path.contains("orchard") else "hub"
+	var paths: Array[String] = []
+	var dir := DirAccess.open("res://assets/models/props")
+	if dir != null:
+		dir.list_dir_begin()
+		var entry := dir.get_next()
+		while entry != "":
+			if entry.ends_with("_%s.glb" % biome):
+				paths.append("res://assets/models/props/" + entry)
+			entry = dir.get_next()
+	var n := PropScatter.scatter_into(root, player.global_position, Vector2(12, 12), 26, paths, 1234)
+	print("[DevTools] scattered %d props (%s kit)" % [n, biome])
+	if OS.get_environment("VESPERFALL_SCATTER_DEBUG") == "1":
+		var bodies: Array[Node] = []
+		for child in root.get_children():
+			if child is StaticBody3D:
+				bodies.append(child)
+		var start := maxi(0, bodies.size() - 4)
+		for bi in range(start, bodies.size()):
+			var body := bodies[bi] as StaticBody3D
+			var meshes := 0
+			var stack: Array[Node] = [body]
+			while not stack.is_empty():
+				var node: Node = stack.pop_back()
+				for gc in node.get_children():
+					stack.append(gc)
+				if node is MeshInstance3D:
+					meshes += 1
+					print("   mesh %s visible=%s pos=%s scale=%s" % [
+						(node as MeshInstance3D).name,
+						str((node as MeshInstance3D).visible),
+						str((node as Node3D).global_position.round()),
+						str((node as Node3D).global_scale)])
+			print("   body %s at %s meshes=%d" % [body.name, str(body.global_position.round()), meshes])
 
 
 func _demo_spawn() -> void:
