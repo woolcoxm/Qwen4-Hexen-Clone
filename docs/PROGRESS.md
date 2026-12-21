@@ -90,6 +90,35 @@ Scope ledger (tracked deliverables):
   impact/trail/ultimate effect set in `/scenes/vfx` with Low/Med/High/Ultra tiers.
 - Biome sets for archive/tundra/vineyard/crown generated, wired when those realms land (M6–M10).
 
+### Perf & launch hardening ✅ (2026-12-21)
+
+User report: 30–50 s load, then lag; controls felt dead. Root causes found by
+measurement (note: piping Godot stdout block-buffers it — use `stdbuf -oL` or a
+file when timing runs):
+1. This host has **no GPU**: Vulkan runs on llvmpipe (software). Forward+ compiles
+   hundreds of shader variants on CPU at boot and rasterizes every frame on CPU.
+2. **Mesa shader cache was disabled** (read-only `$HOME/.cache`) → every launch
+   recompiled all software shaders from scratch.
+3. **`$HOME/.local/share` unwritable** in sandboxed shells → `user://` boot errors.
+4. At <1 fps, keyboard input is polled once per rendered frame → controls feel
+   dead even though the input map is correct.
+
+Fixes shipped:
+- `tools/run.sh`: launches with `XDG_DATA_HOME` + `MESA_SHADER_CACHE_DIR` pointed
+  inside the project (persistent warm cache; saves stay local; works under locks).
+- **Software-GPU auto-detect** in Settings: adapter name containing llvmpipe/softpipe/
+  swiftshader → auto-apply **Potato** preset (render scale 0.5, lamp lights hidden,
+  directional shadows off). Real GPUs keep Forward+ / High.
+- Runtime preset machinery: `Settings.apply_preset()` + `_apply_render_policy()`
+  re-applied on every `EventBus.map_changed` (full §9 option suite lands in M11).
+- Instrumentation: `VESPERFALL_PERF=1` prints boot ms + per-second fps;
+  `VESPERFALL_SELFCHECK=1` drives a synthetic W key and asserts movement, proving
+  the input chain end-to-end in the exact launch configuration.
+
+Measured (hub scene, llvmpipe): boot-to-scene **1053 ms** (was 30–50 s), steady
+state **30–35 fps** at Potato/0.5 scale on software rendering. Smoke test grew a
+synthetic-W movement check: 97/97 PASS, zero errors.
+
 ## Next up — M2 (Combat core)
 
 Wardbreaker full kit (shield-bash gauntlet, greathammer, chain-flail + Breaking Oath ultimate),

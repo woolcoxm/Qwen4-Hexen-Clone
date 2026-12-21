@@ -129,6 +129,11 @@ with votive chain). Enforced in the Blender generator design brief per weapon (M
   stays inside the workspace (gitignored).
 - Screenshot runs freeze mouse-look (`DevTools.freeze_look`) so desktop mouse noise can't rotate
   the captured camera.
+- **Launch via `tools/run.sh`**: pins `XDG_DATA_HOME` + `MESA_SHADER_CACHE_DIR` into the project so
+  read-only/sandboxed homes still boot (and the software shader cache persists between runs).
+- **Software-GPU auto-detect**: llvmpipe/softpipe/swiftshader adapters auto-apply the Potato preset
+  at boot; real GPUs keep Forward+ with the saved preset. Perf probes: `VESPERFALL_PERF=1`,
+  `VESPERFALL_SELFCHECK=1`.
 
 ## 12. Debug tooling (built so far / planned)
 

@@ -303,6 +303,6 @@ func _spawn_vfx(path: String, at: Vector3) -> void:
 	if scene == null:
 		return
 	var instance := scene.instantiate()
+	owner_player.get_tree().current_scene.add_child(instance)
 	if instance is Node3D:
 		(instance as Node3D).global_position = at
-	owner_player.get_tree().current_scene.add_child(instance)

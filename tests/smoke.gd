@@ -35,7 +35,9 @@ func _ready() -> void:
 	_check_settings_roundtrip()
 	await _check_maps()
 	_check_player_scene()
+	await _check_movement()
 	await _check_combat()
+	await _check_enemies()
 	if _failures == 0:
 		print("SMOKE: PASS (%d checks)" % _checks)
 		get_tree().quit(0)
@@ -280,3 +282,79 @@ func _count_nodes(node: Node) -> int:
 	for child in node.get_children():
 		count += _count_nodes(child)
 	return count
+
+
+func _check_movement() -> void:
+	var packed := load("res://scenes/player/player.tscn") as PackedScene
+	if packed == null:
+		_ok(false, "player scene loads for movement check")
+		return
+	var player := packed.instantiate() as Node3D
+	if player == null:
+		return
+	add_child(player)
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	var p0 := player.global_position
+	var down := InputEventKey.new()
+	down.physical_keycode = KEY_W
+	down.pressed = true
+	Input.parse_input_event(down)
+	await get_tree().create_timer(0.4).timeout
+	var up := InputEventKey.new()
+	up.physical_keycode = KEY_W
+	up.pressed = false
+	Input.parse_input_event(up)
+	await get_tree().create_timer(0.15).timeout
+	var moved := Vector2(p0.x - player.global_position.x,
+			p0.z - player.global_position.z).length()
+	_ok(moved > 0.3, "synthetic W key drives player movement (%.2f m)" % moved)
+	player.free()
+
+
+func _check_enemies() -> void:
+	var spawned := {}
+	for type_id in ["ashkin", "hollow_hound", "wailer"]:
+		var path := "res://scenes/actors/%s.tscn" % type_id
+		_ok(ResourceLoader.exists(path), "enemy scene exists: %s" % type_id)
+		if not ResourceLoader.exists(path):
+			continue
+		var packed := load(path) as PackedScene
+		var inst := packed.instantiate()
+		_ok(inst != null and inst.get_script() != null,
+				"%s instantiates with a script attached" % type_id)
+		if inst == null:
+			continue
+		_ok(inst.get_node_or_null("Health") != null and inst.get_node_or_null("NavAgent") != null
+				and inst.get_node_or_null("Telegraph") != null,
+				"%s carries Health + NavAgent + Telegraph" % type_id)
+		spawned[type_id] = inst
+		add_child(inst)
+	await get_tree().physics_frame
+
+	var ashkin := spawned.get("ashkin") as BaseEnemy
+	if ashkin == null:
+		return
+	var dummy_player := Node3D.new()
+	dummy_player.add_to_group("player")
+	add_child(dummy_player)
+	dummy_player.global_position = ashkin.global_position + Vector3(0, 0, -6)
+	await get_tree().create_timer(0.4).timeout
+	_ok(ashkin.state_name() in ["ALERT", "CHASE", "ATTACK"],
+			"ashkin detects player dummy and escalates (%s)" % ashkin.state_name())
+
+	var v0 := ashkin.velocity.length()
+	ashkin.apply_knockback(Vector3.FORWARD, 6.0)
+	_ok(ashkin.velocity.length() > v0, "knockback impulse applied")
+
+	var before := int(GameState.bestiary.get("ashkin", 0))
+	var killed_ids: Array = []
+	EventBus.enemy_killed.connect(func(id: String, _pos: Vector3) -> void: killed_ids.append(id))
+	(ashkin.get_node("Health") as HealthComponent).damage(999.0, Vector3.ZERO, null)
+	await get_tree().physics_frame
+	_ok(int(GameState.bestiary.get("ashkin", 0)) > before and "ashkin" in killed_ids,
+			"death records bestiary kill + emits enemy_killed")
+	for type_id in spawned:
+		if type_id != "ashkin":
+			spawned[type_id].free()
+	await get_tree().create_timer(0.8).timeout  # let ashkin self-free after death

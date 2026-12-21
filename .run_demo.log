@@ -1,0 +1,8 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Failed to create /home/kram/.cache/mesa_shader_cache for shader cache (Read-only file system)---disabling.
+Vulkan 1.4.354 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 22.1.2, 256 bits)
+
+Opened database successfully (/home/kram/Desktop/Projects/Hexen Beyond: The Heretic Returns.../.godot_data/godot/app_userdata/Vesperfall/saves/vesperfall.sqlite)
+SaveManager: schema v1 ready at user://saves/vesperfall.sqlite
+[DevTools] screenshot -> /home/kram/Desktop/Projects/Hexen Beyond: The Heretic Returns.../docs/screenshots/m2_combat_demo.png (err 0)
+Closed database (/home/kram/Desktop/Projects/Hexen Beyond: The Heretic Returns.../.godot_data/godot/app_userdata/Vesperfall/saves/vesperfall.sqlite)

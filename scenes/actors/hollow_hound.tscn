@@ -1,0 +1,84 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/actors/base_enemy.gd" id="1_enemy"]
+[ext_resource type="Script" path="res://scripts/combat/health_component.gd" id="2_health"]
+
+[sub_resource type="BoxShape3D" id="shape"]
+size = Vector3(0.5, 0.9, 1.1)
+
+[sub_resource type="StandardMaterial3D" id="mat_body"]
+albedo_color = Color(0.1, 0.11, 0.1, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="mat_eye"]
+albedo_color = Color(0.9, 0.85, 0.4, 1)
+emission_enabled = true
+emission = Color(0.95, 0.9, 0.4, 1)
+
+[sub_resource type="BoxMesh" id="m_body"]
+size = Vector3(0.5, 0.45, 1.1)
+
+[sub_resource type="BoxMesh" id="m_head"]
+size = Vector3(0.3, 0.25, 0.45)
+
+[sub_resource type="BoxMesh" id="m_leg"]
+size = Vector3(0.08, 0.5, 0.08)
+
+[sub_resource type="BoxMesh" id="m_eye"]
+size = Vector3(0.22, 0.04, 0.04)
+
+[node name="HollowHound" type="CharacterBody3D" groups=["enemy"]]
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("1_enemy")
+enemy_id = "hollow_hound"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("shape")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("2_health")
+
+[node name="NavAgent" type="NavigationAgent3D" parent="."]
+
+[node name="Telegraph" type="OmniLight3D" parent="."]
+light_color = Color(0.95, 0.9, 0.4, 1)
+light_energy = 0.0
+omni_range = 5.0
+
+[node name="Body" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.62, 0)
+rotation = Vector3(0.12, 0, 0)
+mesh = SubResource("m_body")
+material_override = SubResource("mat_body")
+
+[node name="Head" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68, -0.72)
+mesh = SubResource("m_head")
+material_override = SubResource("mat_body")
+
+[node name="Eye" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, -0.95)
+mesh = SubResource("m_eye")
+material_override = SubResource("mat_eye")
+
+[node name="LegFL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.25, -0.4)
+mesh = SubResource("m_leg")
+material_override = SubResource("mat_body")
+
+[node name="LegFR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.25, -0.4)
+mesh = SubResource("m_leg")
+material_override = SubResource("mat_body")
+
+[node name="LegBL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.25, 0.4)
+mesh = SubResource("m_leg")
+material_override = SubResource("mat_body")
+
+[node name="LegBR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.25, 0.4)
+mesh = SubResource("m_leg")
+material_override = SubResource("mat_body")

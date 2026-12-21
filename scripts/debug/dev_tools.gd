@@ -17,6 +17,8 @@ var _capture_min_frames := 60
 var _capture_max_sec := 8.0
 var _capture_elapsed := 0.0
 var _capture_done := 0
+var _perf_enabled := false
+var _perf_seconds_left := 0.0
 
 
 func _ready() -> void:
@@ -36,6 +38,17 @@ func _ready() -> void:
 		_capture_max_sec = maxf(wait, 8.0)
 		_capture_elapsed = 0.0
 		_capture_done = 0
+	if OS.get_environment("VESPERFALL_DEMO") == "1":
+		call_deferred("_demo_spawn")
+	if OS.get_environment("VESPERFALL_SELFCHECK") == "1":
+		_selfcheck()
+	_perf_enabled = OS.get_environment("VESPERFALL_PERF") == "1"
+	if _perf_enabled:
+		var rd := RenderingServer.get_video_adapter_name()
+		print("[perf] boot ticks_ms=%d method=%s adapter=%s" % [
+			Time.get_ticks_msec(),
+			str(ProjectSettings.get_setting("rendering/renderer/rendering_method")), rd])
+		_perf_seconds_left = 8.0
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -52,6 +65,11 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _process(delta: float) -> void:
+	if _perf_enabled and _perf_seconds_left > 0.0:
+		_perf_seconds_left -= delta
+		if _perf_seconds_left <= 0.0 or fmod(float(Time.get_ticks_msec()), 1000.0) < delta * 1000.0:
+			print("[perf] fps=%d frame_ms=%.1f" % [
+				Engine.get_frames_per_second(), 1000.0 / maxf(1.0, Engine.get_frames_per_second())])
 	if _capture_path != "" and _capture_done >= 0:
 		_capture_elapsed += delta
 		_capture_done += 1
@@ -81,6 +99,57 @@ func set_flag(realm: String, key: String, value: Variant = true) -> void:
 func give_item(item_id: String, count: int = 1) -> void:
 	GameState.add_item(item_id, count)
 	print("[DevTools] gave %d x %s" % [count, item_id])
+
+
+func spawn_enemy(type_id: String, at: Vector3) -> Node:
+	var path := "res://scenes/actors/%s.tscn" % type_id
+	if not ResourceLoader.exists(path):
+		push_warning("[DevTools] no enemy scene: %s" % path)
+		return null
+	var scene := load(path) as PackedScene
+	if scene == null:
+		return null
+	var inst := scene.instantiate()
+	get_tree().current_scene.add_child(inst)
+	if inst is Node3D:
+		(inst as Node3D).global_position = at
+	return inst
+
+
+func _selfcheck() -> void:
+	# Proves the whole input chain in the exact launch configuration:
+	# synthetic key event -> input map action -> controller -> movement.
+	await get_tree().create_timer(1.0).timeout
+	var player := get_tree().get_first_node_in_group("player") as Node3D
+	if player == null:
+		print("[selfcheck] FAIL: no player in scene")
+		get_tree().quit(1)
+		return
+	var p0 := player.global_position
+	var down := InputEventKey.new()
+	down.physical_keycode = KEY_W
+	down.pressed = true
+	Input.parse_input_event(down)
+	await get_tree().create_timer(0.6).timeout
+	var up := InputEventKey.new()
+	up.physical_keycode = KEY_W
+	up.pressed = false
+	Input.parse_input_event(up)
+	await get_tree().create_timer(0.2).timeout
+	var moved: float = Vector2(p0.x - player.global_position.x,
+			p0.z - player.global_position.z).length()
+	print("[selfcheck] moved=%.2f m -> %s" % [moved, "PASS" if moved > 0.3 else "FAIL"])
+	get_tree().quit(0 if moved > 0.3 else 1)
+
+
+func _demo_spawn() -> void:
+	# VESPERFALL_DEMO=1: stage a live combat vignette for screenshots.
+	var player := get_tree().get_first_node_in_group("player") as Node3D
+	if player == null:
+		return
+	var fwd := -player.global_transform.basis.z
+	spawn_enemy("ashkin", player.global_position + fwd * 4.0 + Vector3(1.6, 0, 0))
+	spawn_enemy("hollow_hound", player.global_position + fwd * 5.5 + Vector3(-2.6, 0, 0))
 
 
 # ------------------------------------------------------------- internals

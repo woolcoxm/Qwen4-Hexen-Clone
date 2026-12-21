@@ -1,0 +1,77 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/actors/base_enemy.gd" id="1_enemy"]
+[ext_resource type="Script" path="res://scripts/combat/health_component.gd" id="2_health"]
+
+[sub_resource type="CapsuleShape3D" id="shape"]
+radius = 0.5
+height = 1.6
+
+[sub_resource type="StandardMaterial3D" id="mat_body"]
+albedo_color = Color(0.14, 0.13, 0.18, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="mat_eye"]
+albedo_color = Color(0.4, 0.9, 1, 1)
+emission_enabled = true
+emission = Color(0.45, 0.92, 1, 1)
+
+[sub_resource type="CylinderMesh" id="m_bell"]
+bottom_radius = 0.5
+top_radius = 0.06
+height = 1.3
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="m_veil"]
+bottom_radius = 0.03
+top_radius = 0.06
+height = 1.1
+radial_segments = 5
+
+[sub_resource type="SphereMesh" id="m_eye"]
+radius = 0.09
+rings = 5
+radial_segments = 8
+
+[node name="Wailer" type="CharacterBody3D" groups=["enemy"]]
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("1_enemy")
+enemy_id = "wailer"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("shape")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("2_health")
+
+[node name="NavAgent" type="NavigationAgent3D" parent="."]
+
+[node name="Telegraph" type="OmniLight3D" parent="."]
+light_color = Color(0.45, 0.92, 1, 1)
+light_energy = 0.0
+omni_range = 6.0
+
+[node name="Bell" type="MeshInstance3D" parent="."]
+mesh = SubResource("m_bell")
+material_override = SubResource("mat_body")
+
+[node name="Eye" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -0.4)
+mesh = SubResource("m_eye")
+material_override = SubResource("mat_eye")
+
+[node name="Veil1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, -0.9, 0.1)
+mesh = SubResource("m_veil")
+material_override = SubResource("mat_body")
+
+[node name="Veil2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, -0.9, 0.1)
+mesh = SubResource("m_veil")
+material_override = SubResource("mat_body")
+
+[node name="Veil3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9, -0.25)
+mesh = SubResource("m_veil")
+material_override = SubResource("mat_body")

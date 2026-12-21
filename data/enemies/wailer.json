@@ -1,0 +1,18 @@
+{
+	"id": "wailer",
+	"name": "Wailer",
+	"motif": "A floating bell of throat and gown: no legs, only trailing veils that ring like struck glass. Its attack is a visible sonic ring you can sidestep.",
+	"health": 26.0,
+	"speed": 2.2,
+	"sight_range": 20.0,
+	"attack_range": 12.0,
+	"attack_damage": 8.0,
+	"attack_cooldown": 2.2,
+	"windup": 0.6,
+	"alert_radius": 12.0,
+	"knockback_resist": 0.7,
+	"move_type": "float",
+	"hover_height": 1.8,
+	"stagger_threshold": 20.0,
+	"x_p": 14
+}

@@ -34,20 +34,42 @@ var DEFAULTS := {
 
 ## Preset stubs — full definitions in M11. Keys not listed keep current value.
 var PRESETS := {
-	"Potato": {},
-	"Low": {},
-	"Medium": {},
-	"High": {},
-	"Ultra": {},
-	"Cinematic": {},
-	"Retro": {},
+	"Potato": {"settings/render_scale": 0.5},
+	"Low": {"settings/render_scale": 0.75},
+	"Medium": {"settings/render_scale": 1.0},
+	"High": {"settings/render_scale": 1.0},
+	"Ultra": {"settings/render_scale": 1.0},
+	"Cinematic": {"settings/render_scale": 1.0},
+	"Retro": {"settings/render_scale": 0.5},
 }
+
+
+## Preset render policies: which lamp lights survive and whether directional
+## shadows render. Applied at runtime by _apply_render_policy().
+const PRESET_RENDER := {
+	"Potato": {"lamp_lights": false, "shadows": false},
+	"Low": {"lamp_lights": false, "shadows": false},
+	"Medium": {"lamp_lights": true, "shadows": true},
+	"High": {"lamp_lights": true, "shadows": true},
+	"Ultra": {"lamp_lights": true, "shadows": true},
+	"Cinematic": {"lamp_lights": true, "shadows": true},
+	"Retro": {"lamp_lights": true, "shadows": false},
+}
+
+const SOFTWARE_ADAPTER_MARKERS := ["llvmpipe", "softpipe", "swiftshader"]
+
+var current_preset := "High"
 
 
 func _ready() -> void:
 	options = DEFAULTS.duplicate(true)
 	load_from_db()
 	apply_all()
+	EventBus.map_changed.connect(_apply_render_policy)
+	if _is_software_gpu():
+		print("[Settings] software GPU detected (%s) — auto-applying Potato preset" %
+				RenderingServer.get_video_adapter_name())
+		apply_preset("Potato")
 
 
 func has_setting(key: String) -> bool:
@@ -72,7 +94,37 @@ func apply_preset(preset_name: String) -> void:
 		SaveManager.save_setting(key, preset[key])
 		_apply_side_effect(key)
 		EventBus.settings_changed.emit(key, preset[key])
+	current_preset = preset_name
+	_apply_render_policy()
 	preset_applied.emit(preset_name)
+
+
+func _is_software_gpu() -> bool:
+	var adapter := RenderingServer.get_video_adapter_name().to_lower()
+	for marker in SOFTWARE_ADAPTER_MARKERS:
+		if adapter.contains(marker):
+			return true
+	return false
+
+
+func _apply_render_policy() -> void:
+	# Render scale (huge win on software rasterizers).
+	if get_tree() != null and get_tree().root != null:
+		get_tree().root.content_scale_factor = float(get_option(SETTINGS_PREFIX + "render_scale"))
+	var policy: Dictionary = PRESET_RENDER.get(current_preset, {"lamp_lights": true, "shadows": true})
+	if get_tree() == null or get_tree().current_scene == null:
+		return
+	var stack: Array[Node] = [get_tree().current_scene]
+	while not stack.is_empty():
+		var node: Node = stack.pop_back()
+		for child in node.get_children():
+			stack.append(child)
+		if node is OmniLight3D:
+			var lname := node.name.to_lower()
+			if lname.contains("lamp") or lname.contains("mound") or lname.contains("shrine"):
+				node.visible = bool(policy["lamp_lights"])
+		elif node is DirectionalLight3D:
+			node.shadow_enabled = bool(policy["shadows"])
 
 
 func load_from_db() -> void:

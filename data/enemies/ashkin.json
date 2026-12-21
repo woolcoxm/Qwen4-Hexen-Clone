@@ -1,0 +1,17 @@
+{
+	"id": "ashkin",
+	"name": "Ashkin",
+	"motif": "Husk of a burned-out villager: ash-packed shoulders, hollow eye-sockets lit by two coals, hands wrapped in funeral cloth. Moves like grief with momentum.",
+	"health": 45.0,
+	"speed": 2.6,
+	"sight_range": 14.0,
+	"attack_range": 1.8,
+	"attack_damage": 12.0,
+	"attack_cooldown": 1.4,
+	"windup": 0.4,
+	"alert_radius": 8.0,
+	"knockback_resist": 0.2,
+	"move_type": "ground",
+	"stagger_threshold": 35.0,
+	"x_p": 15
+}
