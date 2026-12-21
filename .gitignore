@@ -1,0 +1,24 @@
+# Godot 4 import/cache (regenerated on open)
+.godot/
+*.translation
+
+# Exports / builds
+export/
+build/
+dist/
+*.exe
+*.x86_64
+*.dmg
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Blender backup files
+*.blend1
+*.blend2
+
+# Local save data (never commit player saves)
+saves/
+*.sqlite
+*.db
