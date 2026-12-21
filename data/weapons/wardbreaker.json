@@ -1,0 +1,70 @@
+{
+	"class_id": "wardbreaker",
+	"motif_doctrine": "Every weapon silhouette must be unlike any other weapon in the world. No stock sword/dagger/hammer archetypes.",
+	"weapons": [
+		{
+			"id": "oath_gauntlet",
+			"slot": 1,
+			"name": "Oath-Bulwark Gauntlet",
+			"type": "gauntlet",
+			"motif": "Asymmetric oath-plate bulwark strapped to the forearm; reliquary knuckle plate; shield-ring etched with the glyphs of a broken vow. The bash is a verdict, not a swing.",
+			"damage": 14.0,
+			"reach": 2.2,
+			"arc_deg": 70.0,
+			"cooldown": 0.55,
+			"knockback": 6.0,
+			"stagger": 18.0,
+			"hit_stop": 0.05,
+			"secondary": {"mode": "block", "mitigation": 0.7, "parry_window": 0.18, "parry_stagger": 40.0},
+			"vfx": "res://scenes/vfx/vfx_bash_shockwave.tscn"
+		},
+		{
+			"id": "vesper_hammer",
+			"slot": 2,
+			"name": "Vesperfall Greathammer",
+			"type": "hammer",
+			"motif": "Cathedral-bell head bound to a spine-strap haft; the clapper breaks loose on a charged smash and rings the impact like a tolling bell.",
+			"chain": 3,
+			"damage": [22.0, 24.0, 34.0],
+			"reach": 2.6,
+			"arc_deg": 100.0,
+			"cooldown": 0.7,
+			"chain_window": 0.5,
+			"knockback": 9.0,
+			"stagger": 30.0,
+			"hit_stop": 0.08,
+			"secondary": {"mode": "charge", "max_hold": 1.2, "multiplier": 2.2},
+			"vfx": "res://scenes/vfx/vfx_hammer_smash.tscn"
+		},
+		{
+			"id": "votive_flail",
+			"slot": 3,
+			"name": "Votive Chain-Flail",
+			"type": "flail",
+			"motif": "Censer-head on a votive chain; every link is a tiny prayer-ring that sings a different note on the sweep. Wide arc, long reach, zero elegance.",
+			"damage": 18.0,
+			"reach": 3.4,
+			"arc_deg": 160.0,
+			"cooldown": 0.9,
+			"knockback": 5.0,
+			"stagger": 22.0,
+			"hit_stop": 0.06,
+			"secondary": {"mode": "spin", "radius": 2.2, "damage": 12.0, "cooldown": 2.5},
+			"vfx": "res://scenes/vfx/vfx_flail_sweep.tscn"
+		},
+		{
+			"id": "breaking_oath",
+			"slot": 4,
+			"name": "Breaking Oath",
+			"type": "oath",
+			"motif": "The broken vow ignites: a cathedral ring of shattered glyph-stones erupts beneath the foe, each shard still holding the shape of the promise it broke.",
+			"damage": 60.0,
+			"radius": 5.0,
+			"cooldown": 45.0,
+			"knockback": 12.0,
+			"stagger": 80.0,
+			"hit_stop": 0.12,
+			"vfx": "res://scenes/vfx/vfx_oath_shatter.tscn"
+		}
+	]
+}

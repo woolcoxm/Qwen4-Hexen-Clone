@@ -1,8 +1,11 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="Script" path="res://scripts/player/player.gd" id="1_player"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="2_hud"]
 [ext_resource type="Script" path="res://scripts/interact/interactor.gd" id="3_interactor"]
+[ext_resource type="Script" path="res://scripts/combat/juice_camera.gd" id="4_juice"]
+[ext_resource type="Script" path="res://scripts/combat/health_component.gd" id="5_health"]
+[ext_resource type="Script" path="res://scripts/weapons/weapon_controller.gd" id="6_weapons"]
 
 [sub_resource type="CapsuleShape3D" id="capsule_player"]
 radius = 0.35
@@ -69,5 +72,14 @@ material_override = SubResource("mat_arm_hand")
 
 [node name="Interactor" type="Node3D" parent="CameraPivot/Camera3D"]
 script = ExtResource("3_interactor")
+
+[node name="Juice" type="Node3D" parent="CameraPivot/Camera3D"]
+script = ExtResource("4_juice")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("5_health")
+
+[node name="Weapons" type="Node" parent="."]
+script = ExtResource("6_weapons")
 
 [node name="HUD" parent="." instance=ExtResource("2_hud")]

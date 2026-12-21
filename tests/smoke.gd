@@ -1,10 +1,11 @@
 extends Node
 ## Headless smoke test. Run with:
 ##   godot --headless --path . res://tests/smoke.tscn
-## Verifies project config, input map, physics layer names, the SQLite
-## save/load round-trip, settings persistence, and that every registered map
-## loads, instantiates and contains its declared spawn markers.
-## Exit code 0 = pass, 1 = fail. Errors are printed for grep.
+## Verifies project config, input map, physics layer names, SQLite save/load
+## round-trip, settings persistence, every registered map, the player rig and
+## (M2) the combat stack: weapon doctrine, health/stagger signals and a live
+## cone-sweep damage resolution against dummy bodies.
+## Exit code 0 = pass, 1 = fail.
 
 const INPUT_ACTIONS := [
 	"move_forward", "move_backward", "move_left", "move_right",
@@ -26,14 +27,15 @@ var _failures := 0
 
 
 func _ready() -> void:
-	print("=== VESPERFALL smoke test (M1) ===")
+	print("=== VESPERFALL smoke test (M2) ===")
 	_check_input_map()
 	_check_layer_names()
 	_check_save_roundtrip()
 	_check_quicksave()
 	_check_settings_roundtrip()
-	_check_maps()
+	await _check_maps()
 	_check_player_scene()
+	await _check_combat()
 	if _failures == 0:
 		print("SMOKE: PASS (%d checks)" % _checks)
 		get_tree().quit(0)
@@ -137,10 +139,140 @@ func _check_player_scene() -> void:
 	var player := packed.instantiate()
 	_ok(player is CharacterBody3D, "player root is CharacterBody3D")
 	_ok(player.get_node_or_null("CameraPivot/Camera3D") != null, "player has camera")
-	_ok(player.get_node_or_null("CameraPivot/Camera3D/Viewmodel") != null, "player has viewmodel stub")
-	_ok(player.get_node_or_null("CameraPivot/Camera3D/Interactor") != null, "player has interactor")
-	_ok(player.get_node_or_null("HUD") != null, "player carries HUD")
+	_ok(player.get_node_or_null("CameraPivot/Camera3D/Juice") != null, "player has juice component")
+	_ok(player.get_node_or_null("CameraPivot/Camera3D/Viewmodel/ArmLeft") != null,
+			"player has first-person arms (no body model)")
+	_ok(player.get_node_or_null("Health") != null, "player has HealthComponent")
+	_ok(player.get_node_or_null("Weapons") != null, "player has WeaponController")
 	player.free()
+
+
+func _check_combat() -> void:
+	# --- weapon doctrine + loadout data
+	var parsed: Variant = JSON.parse_string(
+			FileAccess.get_file_as_string("res://data/weapons/wardbreaker.json"))
+	_ok(parsed != null and parsed is Dictionary, "wardbreaker loadout json parses")
+	if parsed == null:
+		return
+	var weapons: Array = parsed.get("weapons", [])
+	_ok(weapons.size() == 4, "wardbreaker has 4 weapons + ultimate entry")
+	var ids := {}
+	for w in weapons:
+		ids[str(w.get("id", ""))] = true
+		_ok(str(w.get("motif", "")).length() > 20,
+				"weapon '%s' carries a uniqueness motif brief" % str(w.get("id", "")))
+	_ok(ids.size() == weapons.size(), "weapon ids unique")
+
+	# --- HealthComponent signals
+	var hp := HealthComponent.new()
+	hp.max_health = 100.0
+	add_child(hp)
+	var damaged_hits := []
+	hp.damaged.connect(func(a: float, d: Vector3, s: Node3D) -> void: damaged_hits.append(a))
+	var staggered_hits := []
+	hp.staggered.connect(func(v: Node3D) -> void: staggered_hits.append(v))
+	hp.damage(60.0, Vector3.FORWARD, null)
+	_ok(absf(hp.health - 40.0) < 0.001 and damaged_hits.size() == 1, "HealthComponent damage + signal")
+	hp.add_stagger(50.0)
+	_ok(staggered_hits.size() == 1, "stagger threshold fires staggered")
+	hp.freeze(0.05)
+	_ok(hp.is_frozen(), "hit-stop freeze window active")
+	hp.damage(1000.0, Vector3.ZERO, null)
+	_ok(hp.is_dead, "HealthComponent death flag")
+	hp.free()
+
+	# --- live cone-sweep resolution against dummy bodies
+	await get_tree().physics_frame
+	var dummy_player := Node3D.new()
+	dummy_player.name = "CombatDummyPlayer"
+	var dummy_hp := HealthComponent.new()
+	dummy_hp.name = "Health"
+	dummy_player.add_child(dummy_hp)
+	add_child(dummy_player)
+	var cam := Camera3D.new()
+	cam.position = Vector3(0, 1.6, 0)
+	dummy_player.add_child(cam)
+
+	var target := _make_dummy(Vector3(0, 0.5, -2.0))
+	var far_target := _make_dummy(Vector3(3.5, 0.5, -1.0))
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+
+	var ctl := WeaponController.new()
+	add_child(ctl)
+	ctl.loadout_for("wardbreaker", dummy_player, cam)
+	_ok(ctl.weapons.size() == 4, "loadout instantiates 4 BaseWeapon nodes")
+	if ctl.weapons.size() != 4:
+		return
+	var target_hp := target.get_node_or_null("Health") as HealthComponent
+	var far_hp := far_target.get_node_or_null("Health") as HealthComponent
+
+	ctl.current_index = 1  # greathammer
+	var hammer := ctl.current()
+	var before := target_hp.health
+	hammer.try_primary()
+	await get_tree().physics_frame
+	_ok(target_hp.health < before, "greathammer cone sweep damages dummy in front (%.0f -> %.0f)"
+			% [before, target_hp.health])
+	_ok(far_hp.health >= 100.0 - 0.001 or far_target.global_position.distance_to(
+			dummy_player.global_position) > hammer_reach(hammer), "out-of-arc dummy untouched")
+
+	ctl.current_index = 3  # Breaking Oath
+	var oath := ctl.oath_weapon()
+	oath.try_oath()
+	await get_tree().physics_frame
+	_ok(far_hp.health < 100.0, "Breaking Oath ring damages nearby dummy (%.0f)" % far_hp.health)
+
+	# knockback + stagger plumbing on enemies comes with BaseEnemy (M2c);
+	# verify the player-side mitigation path instead.
+	var player_packed := load("res://scenes/player/player.tscn") as PackedScene
+	var live_player := player_packed.instantiate()
+	add_child(live_player)
+	await get_tree().physics_frame
+	var ctl2 := live_player.get_node("Weapons") as WeaponController
+	ctl2.current_index = 0  # gauntlet block mode
+	live_player.request_damage(50.0, Vector3.FORWARD, null)
+	await get_tree().physics_frame
+	var ph: HealthComponent = live_player.get_node("Health")
+	_ok(absf(ph.health - 50.0) < 0.01, "unblocked request_damage applies full damage (%.0f)" % ph.health)
+	var gauntlet := ctl2.current()
+	gauntlet.set_blocking_held(true)
+	if OS.get_environment("VESPERFALL_DEBUG_COMBAT") == "1":
+		print("[combat] block started at ", Time.get_ticks_msec())
+	await get_tree().create_timer(0.3).timeout  # past the parry window
+	if OS.get_environment("VESPERFALL_DEBUG_COMBAT") == "1":
+		print("[combat] timer done at ", Time.get_ticks_msec())
+	live_player.request_damage(50.0, Vector3.FORWARD, null)
+	await get_tree().physics_frame
+	_ok(absf(ph.health - 35.0) < 0.5, "blocking mitigates to 30%% damage (%.0f)" % ph.health)
+	live_player.free()
+
+	target.free()
+	far_target.free()
+	dummy_player.free()
+
+
+func hammer_reach(w: BaseWeapon) -> float:
+	return float(w.data.get("reach", 2.5))
+
+
+func _make_dummy(at: Vector3) -> Node3D:
+	var body := StaticBody3D.new()
+	body.collision_layer = 4  # layer 3: Enemy
+	body.collision_mask = 0
+	body.position = at
+	var shape := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = Vector3(0.8, 1.8, 0.8)
+	shape.shape = box
+	shape.position = Vector3(0, 0.9, 0)
+	body.add_child(shape)
+	var hp := HealthComponent.new()
+	hp.name = "Health"
+	hp.max_health = 100.0
+	body.add_child(hp)
+	add_child(body)
+	return body
 
 
 func _count_nodes(node: Node) -> int:

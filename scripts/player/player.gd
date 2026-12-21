@@ -23,6 +23,7 @@ const INTERACT_LAYER_MASK := 1 << 4  # layer 5: Interactable (ray mask lives on 
 var _camera_pivot: Node3D
 var _camera: Camera3D
 var _viewmodel: Node3D
+var _health: HealthComponent
 var _pitch := 0.0
 var _bob_phase := 0.0
 var _bob_offset := 0.0
@@ -35,8 +36,12 @@ func _ready() -> void:
 	_camera_pivot = $CameraPivot
 	_camera = $CameraPivot/Camera3D
 	_viewmodel = $CameraPivot/Camera3D/Viewmodel
+	_health = $Health as HealthComponent
 	_gravity = float(ProjectSettings.get_setting("physics/3d/default_gravity"))
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	if _health != null:
+		_health.damaged.connect(_on_player_damaged)
+	($Weapons as WeaponController).loadout_for(GameState.class_id, self, _camera)
 	_apply_pending_spawn()
 	if OS.get_environment("VESPERFALL_DEBUG_SPAWN") == "1":
 		print("[player] spawn pos=%s rot=%s pending='%s'" % [global_position, rotation, GameState.pending_spawn])
@@ -79,6 +84,11 @@ func _unhandled_input(event: InputEvent) -> void:
 func _physics_process(delta: float) -> void:
 	if DevTools.noclip:
 		_noclip_move(delta)
+		return
+	# Hit-stop freeze: combat components freeze in real-time ticks; while
+	# frozen the body holds still but camera juice keeps playing.
+	if _health != null and _health.is_frozen():
+		velocity = Vector3.ZERO
 		return
 	var want_crouch := Input.is_action_pressed("crouch")
 	_eye_height = lerpf(_eye_height, EYE_CROUCH if want_crouch else EYE_STAND, clampf(12.0 * delta, 0.0, 1.0))
@@ -172,3 +182,42 @@ func _noclip_move(delta: float) -> void:
 	if Input.is_action_pressed("crouch"):
 		vertical -= 1.0
 	global_position += (move + Vector3.UP * vertical) * SPEED_NOCLIP * delta
+
+
+# ------------------------------------------------------------- damage intake
+
+## Enemies route player damage through here so block/parry mitigation applies.
+func request_damage(amount: float, direction: Vector3, source: Node3D = null) -> void:
+	if _health == null or _health.is_dead:
+		return
+	var ctl := $Weapons as WeaponController
+	var weapon := ctl.current() if ctl != null else null
+	if OS.get_environment("VESPERFALL_DEBUG_COMBAT") == "1":
+		print("[combat] request amount=%f mode=%s blocking=%s parry=%s hp=%.1f block_age_ms=%d" % [
+			amount,
+			weapon.secondary_mode() if weapon != null else "?",
+			weapon.is_blocking() if weapon != null else false,
+			weapon.parry_active() if weapon != null else false,
+			_health.health,
+			int(weapon.get("_block_hold_s") * 1000.0) if weapon != null else -1])
+	if weapon != null and weapon.secondary_mode() == "block" and weapon.is_blocking():
+		if weapon.parry_active():
+			# Perfect parry: negate, stagger the attacker, no damage taken.
+			if source != null:
+				var shp := source.get_node_or_null("Health") as HealthComponent
+				if shp != null:
+					shp.add_stagger(float(weapon.data.get("secondary", {})
+							.get("parry_stagger", 40.0)))
+			return
+		var mitigation := float(weapon.data.get("secondary", {}).get("mitigation", 0.5))
+		amount *= (1.0 - mitigation)
+	_health.damage(amount, direction, source)
+
+
+func _on_player_damaged(amount: float, direction: Vector3, source: Node3D) -> void:
+	EventBus.player_damaged.emit(amount, direction)
+	var juice := _camera.get_node_or_null("Juice")
+	if juice != null and juice.has_method("shake"):
+		juice.shake(clampf(0.25 + amount / 60.0, 0.25, 1.0))
+	if _health != null and _health.is_dead:
+		EventBus.player_died.emit()
