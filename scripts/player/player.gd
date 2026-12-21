@@ -43,6 +43,16 @@ func _ready() -> void:
 
 
 func _apply_pending_spawn() -> void:
+	# Art-check override: VESPERFALL_SPAWN_POS="x,y,z" + VESPERFALL_YAW="deg"
+	# place the camera anywhere for close-up screenshot verification.
+	var pos_text := OS.get_environment("VESPERFALL_SPAWN_POS")
+	if not pos_text.is_empty():
+		var parts := pos_text.split(",")
+		if parts.size() == 3:
+			global_position = Vector3(float(parts[0]), float(parts[1]), float(parts[2]))
+	var yaw_text := OS.get_environment("VESPERFALL_YAW")
+	if not yaw_text.is_empty():
+		rotation = Vector3(0.0, deg_to_rad(float(yaw_text)), 0.0)
 	if GameState.pending_spawn == "":
 		return
 	var marker := get_tree().current_scene.get_node_or_null("SpawnPoints/" + GameState.pending_spawn)
@@ -141,8 +151,11 @@ func _bob_and_fov(delta: float, sprinting: bool) -> void:
 		_bob_offset = lerpf(_bob_offset, 0.0, clampf(10.0 * delta, 0.0, 1.0))
 		_bob_phase = 0.0
 	if _viewmodel != null:
-		_viewmodel.position = Vector3(0.36, -0.45 + _bob_offset * 0.6, -0.65)
-		_viewmodel.rotation = Vector3(0.25, -0.3, 0.15)
+		var t := float(Time.get_ticks_msec()) * 0.001
+		# Arms group sway: bob drives vertical, gentle idle drift on top.
+		_viewmodel.position = Vector3(0.0, -0.06 + _bob_offset * 0.8, -0.12)
+		_viewmodel.rotation = Vector3(
+				0.015 * sin(t * 1.7), 0.02 * sin(t * 1.1), 0.01 * sin(t * 2.3))
 
 	var base_fov := float(Settings.get_option("settings/fov_base", 75.0))
 	var target_fov := base_fov + (FOV_SPRINT_BONUS if sprinting and h_speed > SPEED_WALK + 0.5 else 0.0)

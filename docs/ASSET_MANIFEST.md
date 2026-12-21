@@ -2,48 +2,58 @@
 
 Status vocabulary: **blockout** (greybox placeholder) → **final** (shipped-quality) → **polished**
 (post-pass: LODs, baked AO, trim-sheet UVs, particle tiers). Era target: early-2005 fidelity
-(DESIGN.md §10) — 512–1024 px hand-painted PBR-ish sets (albedo/normal/ORM), chunky silhouettes.
+(DESIGN.md §10) — 512–1024 px hand-painted sets, chunky silhouettes, fullbright accents.
 
-Naming: `env_` environment, `prop_` props, `chr_` characters, `wpn_` weapons, `vfx_` effects.
-Collision proxies: `-col` (simple) / `-convcol` (convex hull). Exports: `.glb` to `/assets/models`,
-animations as separate clips. LODs: LOD0/1/2 for characters and large props.
+Naming: `env_` environment, `prop_` props, `chr_` characters, `wpn_` weapons, `vfx_` effects,
+`tex_<biome>_<role>_<size>` textures, `swirl_<biome>` animated-SVG motifs. Collision proxies
+`-col` / `-convcol`. Exports `.glb` to `/assets/models`, animations as separate clips.
+LODs LOD0/1/2 for characters and large props.
 
-## Current inventory (M1)
+## Hard rules (user directives, 2026-12-21)
+
+1. Early-2005-era fidelity; iterate on screenshots until the bar passes.
+2. Each area = its own biome + texture set. **No texture file may be shared between biomes.**
+3. ~200 props scattered through the world (lamps et al.), generated in Blender, unique per biome.
+4. Per-weapon unique VFX/effects identities; weapons must look like no other weapon in the world.
+5. Animated SVGs for portals and select UI/plate art (sources in `assets/svg/`).
+6. Player has no body model — first-person arms only.
+
+## Procedural source-of-truth generators
+
+| Generator | Output | Status |
+|---|---|---|
+| tools/gen_textures.py | 21 biome textures (hub×4, orchard×3, archive×3, tundra×2, vineyard×2, crown×2, sigils×5) | working |
+| tools/gen_svgs.py | 48 SVG frames / 6 biome portal motifs | working |
+| tests/rasterize_svgs.gd | SVG → PNG frame sequences (assets/textures/svg_frames/) | working |
+| tools/gen_props.py | Blender-headless prop kit (M3) | planned |
+| tools/retext_scenes.py | scene material rewiring helper | working (one-shot per mapping) |
+
+## Inventory
 
 | Asset | Path | Type | Status | Notes |
 |---|---|---|---|---|
-| Greybox hub courtyard + walls | scenes/hub/lantern_spire.tscn | env blockout | blockout | 42×42 m, step-assist dais |
-| Five sigil gates (teal/orange/cyan/crimson/violet) | scenes/hub/lantern_spire.tscn | env+interactable | blockout | emissive placeholder doors; PortalDoor logic live |
-| Brazier + lantern posts + shrine pedestal | scenes/hub/lantern_spire.tscn | prop blockout | blockout | omni lights stand in for M3 baked/lightmapped pass |
-| Forge station, NPC capsule stubs ×2 | scenes/hub/lantern_spire.tscn | prop/chr blockout | blockout | NpcStub dialogue lines canned until M4 |
-| Orchard terrace + flooded walkway | scenes/realms/orchard_blockout.tscn | env blockout | blockout | shallow water plane, stones/planks |
-| Cathedral silhouette + rose window | scenes/realms/orchard_blockout.tscn | env blockout | blockout | fill light added for column read |
-| Biolume mounds ×5 | scenes/realms/orchard_blockout.tscn | prop blockout | blockout | spore-emissive; M3 swaps to GPUParticles + sway shader |
-| Return portal (hub gate) | scenes/realms/orchard_blockout.tscn | env+interactable | blockout | amber emissive panel |
-| First-person viewmodel stub | scenes/player/player.tscn | wpn blockout | blockout | tilted held-object box; class arms replace in M2/M5 |
-| Placeholder materials (stone/wood/brass/emissives/water/spore) | inline sub-resources | material | blockout | replaced by trim-sheet PBR sets per realm in M3 |
-| M1 verification screenshots ×2 | docs/screenshots/m1_*.png | reference | — | vision-reviewed; era/colour bar documented |
+| Hub biome set (flagstone/ashlar/timber/cloth) | assets/textures/tex_hub_* | texture | final-placeholder | 512/256 tileable, era grain |
+| Orchard biome set (rotstone/rotwood/spore) | assets/textures/tex_orchard_* | texture | final-placeholder | moss/drip/spore features |
+| Archive/tundra/vineyard/crown sets | assets/textures/tex_<biome>_* | texture | generated, unwired | plug in at M6–M10 |
+| Per-realm sigil masks | assets/textures/tex_sigil_*_256.png | texture | final-placeholder | glow-mask red channel |
+| Portal swirl SVG sources + frames | assets/svg/, assets/textures/svg_frames/ | vfx/ui | working | 8-frame loops, per-biome motifs |
+| Tile/swirl shaders + 17 materials | scenes/materials/ | material | working | tiling UV, emission mask, fullbright |
+| Greybox hub (gates, dais, posts, forge, shrine, NPCs) | scenes/hub/lantern_spire.tscn | env blockout | blockout→textured | surfaces textured; geometry still kitbash |
+| Greybox Orchard slice | scenes/realms/orchard_blockout.tscn | env blockout | blockout→textured | orchard biome set wired |
+| First-person arms viewmodel | scenes/player/player.tscn | wpn blockout | blockout | sleeves+hands; class arms replace in M2/M5 |
+| M1 verification screenshots | docs/screenshots/m1_*.png (4) | reference | — | vision-reviewed each pass |
 
-## Planned pipeline (M3 onward)
+## Prop library plan (~200, M3)
 
-1. **Style guide scene first** (Blender, headless via `blender --background --python`): palette
-   swatches per realm, material library, trim sheets, lighting reference, scale reference
-   (1 unit = 1 m, player height 1.8 m). Screenshot-verify before any realm art.
-2. Modular kits per realm (walls/arches/pillars/stairs/bridges/windows/set pieces) + unique hero
-   props; kitbash via glTF scenes. Blockout already exists for hub + orchard slice → replace,
-   don't redesign.
-3. Characters: enemies ~10–20k tris, bosses ~6–10k, heroes ~30k; full rigs + facial expressions
-   for NPC portraits; shared skeletons where possible; AnimationTree state machines; root motion
-   for lunges/dodges; animation events for hit frames/footsteps/VFX/sound.
-4. Textures: 512–1024 px sets (era target), trim sheet + tileables + vertex-colour variation,
-   baked AO from high-poly where valuable.
-5. VFX library in /scenes/vfx with Low/Med/High/Ultra tiers (particle-count + feature multipliers
-   from graphics settings).
-6. Update this manifest per milestone; every asset row gets a status change at commit time.
+Blender-headless kit: lamps/lanterns, braziers, crates, barrels, books/parchment stacks, bone
+piles, ice shards, vine tendrils, rune steles, banners, presses, bells, wells, signposts — each
+base prop × biome variant (tint/material/decay) to reach ~200 scattered placements across hub +
+5 realms; deterministic scatter seeds stored per map in data/. Every prop gets a `-col` proxy and
+LOD1/2 where large. Weapons (M2/M5) follow the uniqueness doctrine: motif brief written before
+modeling; view-models 8–12k tris, world models with LODs.
 
 ## Blender/MCP note
 
-No Blender MCP server is connected in this environment; the same pipeline runs via headless
-`blender --background --python tools/<generator>.py` scripts (procedural generators for rocks,
-trees, columns, books, bones per brief §11.6). Godot side: text-authored scenes/scripts + headless
+No Blender MCP server is connected in this environment; identical pipeline via headless
+`blender --background --python tools/<gen>.py`. Godot side: text-authored scenes/scripts + headless
 runs/screenshots (DESIGN.md §11).

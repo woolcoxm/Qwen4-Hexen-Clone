@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://scripts/player/player.gd" id="1_player"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="2_hud"]
@@ -8,14 +8,23 @@
 radius = 0.35
 height = 1.8
 
-[sub_resource type="BoxMesh" id="mesh_viewmodel"]
-size = Vector3(0.1, 0.1, 0.4)
+[sub_resource type="BoxMesh" id="mesh_forearm"]
+size = Vector3(0.1, 0.1, 0.42)
 
-[sub_resource type="StandardMaterial3D" id="mat_viewmodel"]
-albedo_color = Color(0.55, 0.5, 0.46, 1)
-roughness = 0.7
+[sub_resource type="BoxMesh" id="mesh_hand"]
+size = Vector3(0.11, 0.09, 0.14)
+
+[sub_resource type="StandardMaterial3D" id="mat_arm_sleeve"]
+albedo_color = Color(0.42, 0.33, 0.27, 1)
+roughness = 0.9
 emission_enabled = true
-emission = Color(0.2, 0.18, 0.16, 1)
+emission = Color(0.1, 0.085, 0.07, 1)
+
+[sub_resource type="StandardMaterial3D" id="mat_arm_hand"]
+albedo_color = Color(0.5, 0.42, 0.36, 1)
+roughness = 0.8
+emission_enabled = true
+emission = Color(0.12, 0.1, 0.085, 1)
 
 [node name="Player" type="CharacterBody3D" groups=["player"]]
 collision_layer = 2
@@ -33,11 +42,30 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.62, 0)
 fov = 75.0
 
 [node name="Viewmodel" type="Node3D" parent="CameraPivot/Camera3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.36, -0.45, -0.65)
 
-[node name="ViewmodelMesh" type="MeshInstance3D" parent="CameraPivot/Camera3D/Viewmodel"]
-mesh = SubResource("mesh_viewmodel")
-material_override = SubResource("mat_viewmodel")
+[node name="ArmLeft" type="MeshInstance3D" parent="CameraPivot/Camera3D/Viewmodel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, -0.42, -0.45)
+rotation = Vector3(0.1, -0.12, -0.05)
+mesh = SubResource("mesh_forearm")
+material_override = SubResource("mat_arm_sleeve")
+
+[node name="HandLeft" type="MeshInstance3D" parent="CameraPivot/Camera3D/Viewmodel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.26, -0.37, -0.72)
+rotation = Vector3(0.1, -0.12, 0)
+mesh = SubResource("mesh_hand")
+material_override = SubResource("mat_arm_hand")
+
+[node name="ArmRight" type="MeshInstance3D" parent="CameraPivot/Camera3D/Viewmodel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, -0.42, -0.45)
+rotation = Vector3(0.1, 0.12, 0.05)
+mesh = SubResource("mesh_forearm")
+material_override = SubResource("mat_arm_sleeve")
+
+[node name="HandRight" type="MeshInstance3D" parent="CameraPivot/Camera3D/Viewmodel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.26, -0.37, -0.72)
+rotation = Vector3(0.1, 0.12, 0)
+mesh = SubResource("mesh_hand")
+material_override = SubResource("mat_arm_hand")
 
 [node name="Interactor" type="Node3D" parent="CameraPivot/Camera3D"]
 script = ExtResource("3_interactor")

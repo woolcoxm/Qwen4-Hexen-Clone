@@ -13,7 +13,10 @@ var freeze_look := false
 var _overlay: CanvasLayer
 var _overlay_label: Label
 var _capture_path := ""
-var _capture_frames := -1
+var _capture_min_frames := 60
+var _capture_max_sec := 8.0
+var _capture_elapsed := 0.0
+var _capture_done := 0
 
 
 func _ready() -> void:
@@ -26,7 +29,13 @@ func _ready() -> void:
 		freeze_look = true
 		var wait_text := OS.get_environment("VESPERFALL_CAPTURE_WAIT")
 		var wait := float(wait_text) if not wait_text.is_empty() else 2.0
-		_capture_frames = int(wait * 60.0)
+		# Hybrid budget: enough frames for the scene to settle, capped by
+		# wall-clock so software rasterizers (llvmpipe, ~1 fps) can't stall
+		# the run until the OS timeout kills it.
+		_capture_min_frames = 60
+		_capture_max_sec = maxf(wait, 8.0)
+		_capture_elapsed = 0.0
+		_capture_done = 0
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -42,10 +51,11 @@ func _unhandled_input(event: InputEvent) -> void:
 				print("[DevTools] god: %s" % str(god))
 
 
-func _process(_delta: float) -> void:
-	if _capture_frames >= 0:
-		_capture_frames -= 1
-		if _capture_frames == 0:
+func _process(delta: float) -> void:
+	if _capture_path != "" and _capture_done >= 0:
+		_capture_elapsed += delta
+		_capture_done += 1
+		if _capture_done >= _capture_min_frames or _capture_elapsed >= _capture_max_sec:
 			_do_capture()
 	if _overlay_label != null and _overlay_label.visible:
 		_update_overlay()

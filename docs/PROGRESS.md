@@ -63,6 +63,33 @@ Save/load round-trip coverage as of M1: flags (switches/levers), inventory count
 quest stages + done flag, dialogue flags, unlocked maps, equipment slots, player stats,
 playtime, settings values, slot metadata. Verified by `tests/smoke.gd`.
 
+### M1.5 — Art pass & pipeline directives ✅ (2026-12-21, tag v0.0.0.0.2)
+
+User directives folded in: era fidelity bar, per-biome texture sets (no recycling), ~200-prop
+library plan, per-weapon unique VFX identities, animated SVG portals, first-person arms (no player
+body model).
+
+Delivered:
+- `tools/gen_textures.py`: palette/feature-driven generator → 21 unique textures across 6 biome
+  sets + per-realm sigil masks. Hub and Orchard scenes rewired to dedicated sets.
+- `scenes/materials/tile_albedo.gdshader` + 15 `.tres` materials (tiling UV scale, emission mask).
+- First-person **arms** viewmodel (sleeved forearms + hands, idle sway + bob); player body model
+  intentionally nonexistent (FPS).
+- Animated SVG pipeline: `tools/gen_svgs.py` (48 frames / 6 biome motifs) →
+  `tests/rasterize_svgs.gd` (Godot native SVG rasterizer) → PNG sequences → `PortalDoor` frame
+  cycler + `swirl_emit.gdshader`. All five realm gates + hub return portal animate.
+- Capture tooling hardened: hybrid frames-or-wallclock budget (llvmpipe-safe), spawn pos/yaw env
+  overrides for close-up art checks, `DevTools.freeze_look`.
+- Smoke test still PASS (66 checks), import + all capture runs zero errors.
+
+Scope ledger (tracked deliverables):
+- **~200 props** scattered per biome via Blender-headless generator (`tools/gen_props.py`, M3):
+  kit of ~40 base props × biome variants/tints → scatter rules per map; naming `prop_*`, proxies
+  `-col`. First proof-of-pipeline batch lands M3.
+- **Per-weapon VFX identities** (M2 Wardbreaker / M5 Oracle+Thornwalker): each weapon gets a unique
+  impact/trail/ultimate effect set in `/scenes/vfx` with Low/Med/High/Ultra tiers.
+- Biome sets for archive/tundra/vineyard/crown generated, wired when those realms land (M6–M10).
+
 ## Next up — M2 (Combat core)
 
 Wardbreaker full kit (shield-bash gauntlet, greathammer, chain-flail + Breaking Oath ultimate),

@@ -99,6 +99,24 @@ photoreal. Every captured screenshot is inspected with vision and iterated until
 Realm palettes (brief §5) still govern hue; the era governs fidelity. Hub: lantern amber vs twilight
 blue, brightening with progress.
 
+**Biome texture sets — no recycling (USER DIRECTIVE 2026-12-21):** each area is its own biome with
+its own texture set produced by `tools/gen_textures.py` (palette + feature-driven; shared algorithm,
+unique assets). Sets so far: `tex_hub_*` (flagstone/ashlar/timber/cloth), `tex_orchard_*`
+(rotstone/rotwood/spore); sets for archive/tundra/vineyard/crown are generated and ready for M6–M10
+plug-in. A texture file may never be referenced by two biomes.
+
+**Animated SVGs (USER DIRECTIVE 2026-12-21):** portal swirls and select UI/plate art are authored as
+real `.svg` sources in `assets/svg/` (8-frame loops, one motif per biome), pre-rasterized to PNG
+frame sequences by `tests/rasterize_svgs.gd` (Godot's native SVG loader), then cycled at runtime by
+`PortalDoor`'s frame timer through `swirl_emit.gdshader`. The game never parses SVG at runtime.
+
+**Weapon uniqueness doctrine (USER DIRECTIVE 2026-12-21):** every weapon in VESPERFALL must have a
+one-of-a-kind silhouette and design language — "no other weapon in the world" looks like it. No
+stock sword/dagger/hammer archetypes; each of the 15 class weapons (+3 ultimates) gets a written
+motif brief before modeling (e.g., Wardbreaker's shield-bash gauntlet = oath-plate bulwark with
+reliquary knuckle; greathammer = cathedral-bell head on a bound-spine haft; chain-flail = censer-head
+with votive chain). Enforced in the Blender generator design brief per weapon (M2/M5).
+
 ## 11. Pipeline notes (this environment)
 
 - No Godot/Blender MCP servers are connected here; the identical pipelines run headless:

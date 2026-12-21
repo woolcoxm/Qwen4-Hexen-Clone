@@ -1,7 +1,13 @@
-[gd_scene load_steps=42 format=3]
+[gd_scene load_steps=51 format=3]
 
 [ext_resource type="Script" path="res://scripts/interact/portal_door.gd" id="1_portal"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="ShaderMaterial" path="res://scenes/materials/mat_orchard_rotstone.tres" id="m_moss"]
+[ext_resource type="ShaderMaterial" path="res://scenes/materials/mat_orchard_rotstone.tres" id="m_ash"]
+[ext_resource type="ShaderMaterial" path="res://scenes/materials/mat_orchard_rotwood.tres" id="m_planks"]
+[ext_resource type="ShaderMaterial" path="res://scenes/materials/mat_spore.tres" id="m_spore"]
+[ext_resource type="ShaderMaterial" path="res://scenes/materials/mat_rose.tres" id="m_rose"]
+[ext_resource type="ShaderMaterial" path="res://scenes/materials/mat_portal_amber.tres" id="m_portal"]
 
 [sub_resource type="Environment" id="env_orchard"]
 background_mode = 0
@@ -185,7 +191,7 @@ shape = SubResource("shape_bottom")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="BottomSlab"]
 mesh = SubResource("mesh_bottom")
-material_override = SubResource("mat_stone_dark_moss")
+material_override = ExtResource("m_ash")
 
 [node name="Water" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.475, 0)
@@ -200,7 +206,7 @@ shape = SubResource("shape_wall_ns")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="WallNorth"]
 mesh = SubResource("mesh_wall_ns")
-material_override = SubResource("mat_stone_dark_moss")
+material_override = ExtResource("m_ash")
 
 [node name="WallSouth" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 43.5)
@@ -210,7 +216,7 @@ shape = SubResource("shape_wall_ns")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="WallSouth"]
 mesh = SubResource("mesh_wall_ns")
-material_override = SubResource("mat_stone_dark_moss")
+material_override = ExtResource("m_ash")
 
 [node name="WallEast" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.5, 1.4, 0)
@@ -220,7 +226,7 @@ shape = SubResource("shape_wall_ew")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="WallEast"]
 mesh = SubResource("mesh_wall_ew")
-material_override = SubResource("mat_stone_dark_moss")
+material_override = ExtResource("m_ash")
 
 [node name="WallWest" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.5, 1.4, 0)
@@ -230,7 +236,7 @@ shape = SubResource("shape_wall_ew")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="WallWest"]
 mesh = SubResource("mesh_wall_ew")
-material_override = SubResource("mat_stone_dark_moss")
+material_override = ExtResource("m_ash")
 
 [node name="EntryTerrace" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.8, 36)
@@ -240,7 +246,7 @@ shape = SubResource("shape_terrace")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="EntryTerrace"]
 mesh = SubResource("mesh_terrace")
-material_override = SubResource("mat_stone_moss")
+material_override = ExtResource("m_moss")
 
 [node name="MidStep" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.675, 29.4)
@@ -250,7 +256,7 @@ shape = SubResource("shape_step")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="MidStep"]
 mesh = SubResource("mesh_step")
-material_override = SubResource("mat_stone_moss")
+material_override = ExtResource("m_moss")
 
 [node name="WalkwayStones" type="Node3D" parent="."]
 
@@ -262,7 +268,7 @@ shape = SubResource("shape_stone")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="WalkwayStones/Stone1"]
 mesh = SubResource("mesh_stone")
-material_override = SubResource("mat_stone_moss")
+material_override = ExtResource("m_moss")
 
 [node name="Stone2" type="StaticBody3D" parent="WalkwayStones"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -1.4, 22)
@@ -272,7 +278,7 @@ shape = SubResource("shape_stone")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="WalkwayStones/Stone2"]
 mesh = SubResource("mesh_stone")
-material_override = SubResource("mat_stone_moss")
+material_override = ExtResource("m_moss")
 
 [node name="Stone3" type="StaticBody3D" parent="WalkwayStones"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -1.4, 18)
@@ -282,7 +288,7 @@ shape = SubResource("shape_stone")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="WalkwayStones/Stone3"]
 mesh = SubResource("mesh_stone")
-material_override = SubResource("mat_stone_moss")
+material_override = ExtResource("m_moss")
 
 [node name="Stone4" type="StaticBody3D" parent="WalkwayStones"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, -1.4, 14)
@@ -292,7 +298,7 @@ shape = SubResource("shape_stone")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="WalkwayStones/Stone4"]
 mesh = SubResource("mesh_stone")
-material_override = SubResource("mat_stone_moss")
+material_override = ExtResource("m_moss")
 
 [node name="Stone5" type="StaticBody3D" parent="WalkwayStones"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, -1.4, 10)
@@ -302,7 +308,7 @@ shape = SubResource("shape_stone")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="WalkwayStones/Stone5"]
 mesh = SubResource("mesh_stone")
-material_override = SubResource("mat_stone_moss")
+material_override = ExtResource("m_moss")
 
 [node name="Stone6" type="StaticBody3D" parent="WalkwayStones"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, -1.4, 6)
@@ -312,7 +318,7 @@ shape = SubResource("shape_stone")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="WalkwayStones/Stone6"]
 mesh = SubResource("mesh_stone")
-material_override = SubResource("mat_stone_moss")
+material_override = ExtResource("m_moss")
 
 [node name="Stone7" type="StaticBody3D" parent="WalkwayStones"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.4, 2)
@@ -322,7 +328,7 @@ shape = SubResource("shape_stone")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="WalkwayStones/Stone7"]
 mesh = SubResource("mesh_stone")
-material_override = SubResource("mat_stone_moss")
+material_override = ExtResource("m_moss")
 
 [node name="Stone8" type="StaticBody3D" parent="WalkwayStones"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, -1.4, -2)
@@ -332,7 +338,7 @@ shape = SubResource("shape_stone")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="WalkwayStones/Stone8"]
 mesh = SubResource("mesh_stone")
-material_override = SubResource("mat_stone_moss")
+material_override = ExtResource("m_moss")
 
 [node name="Stone9" type="StaticBody3D" parent="WalkwayStones"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, -1.4, -6)
@@ -342,34 +348,34 @@ shape = SubResource("shape_stone")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="WalkwayStones/Stone9"]
 mesh = SubResource("mesh_stone")
-material_override = SubResource("mat_stone_moss")
+material_override = ExtResource("m_moss")
 
 [node name="Planks" type="Node3D" parent="."]
 
 [node name="Plank1" type="MeshInstance3D" parent="Planks"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, -0.925, 24)
 mesh = SubResource("mesh_plank")
-material_override = SubResource("mat_wood")
+material_override = ExtResource("m_planks")
 
 [node name="Plank2" type="MeshInstance3D" parent="Planks"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.925, 20)
 mesh = SubResource("mesh_plank")
-material_override = SubResource("mat_wood")
+material_override = ExtResource("m_planks")
 
 [node name="Plank3" type="MeshInstance3D" parent="Planks"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, -0.925, 16)
 mesh = SubResource("mesh_plank")
-material_override = SubResource("mat_wood")
+material_override = ExtResource("m_planks")
 
 [node name="Plank4" type="MeshInstance3D" parent="Planks"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -0.925, 8)
 mesh = SubResource("mesh_plank")
-material_override = SubResource("mat_wood")
+material_override = ExtResource("m_planks")
 
 [node name="Plank5" type="MeshInstance3D" parent="Planks"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, -0.925, 0)
 mesh = SubResource("mesh_plank")
-material_override = SubResource("mat_wood")
+material_override = ExtResource("m_planks")
 
 [node name="StairA" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.625, -9.5)
@@ -379,7 +385,7 @@ shape = SubResource("shape_stair")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="StairA"]
 mesh = SubResource("mesh_stair_a")
-material_override = SubResource("mat_stone_moss")
+material_override = ExtResource("m_moss")
 
 [node name="StairB" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.125, -12.3)
@@ -389,7 +395,7 @@ shape = SubResource("shape_stair")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="StairB"]
 mesh = SubResource("mesh_stair_b")
-material_override = SubResource("mat_stone_moss")
+material_override = ExtResource("m_moss")
 
 [node name="CathedralPlatform" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.75, -22)
@@ -399,7 +405,7 @@ shape = SubResource("shape_platform")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="CathedralPlatform"]
 mesh = SubResource("mesh_platform")
-material_override = SubResource("mat_stone_dark_moss")
+material_override = ExtResource("m_ash")
 
 [node name="BackWall" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -29.4)
@@ -409,7 +415,7 @@ shape = SubResource("shape_backwall")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="BackWall"]
 mesh = SubResource("mesh_backwall")
-material_override = SubResource("mat_stone_dark_moss")
+material_override = ExtResource("m_ash")
 
 [node name="SideWallL" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.4, 4, -22)
@@ -419,7 +425,7 @@ shape = SubResource("shape_sidewall")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="SideWallL"]
 mesh = SubResource("mesh_sidewall")
-material_override = SubResource("mat_stone_dark_moss")
+material_override = ExtResource("m_ash")
 
 [node name="SideWallR" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.4, 4, -22)
@@ -429,62 +435,62 @@ shape = SubResource("shape_sidewall")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="SideWallR"]
 mesh = SubResource("mesh_sidewall")
-material_override = SubResource("mat_stone_dark_moss")
+material_override = ExtResource("m_ash")
 
 [node name="CathedralDeco" type="Node3D" parent="."]
 
 [node name="Column1" type="MeshInstance3D" parent="CathedralDeco"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 4.5, -17)
 mesh = SubResource("mesh_column")
-material_override = SubResource("mat_stone_dark_moss")
+material_override = ExtResource("m_ash")
 
 [node name="Column2" type="MeshInstance3D" parent="CathedralDeco"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 4.5, -17)
 mesh = SubResource("mesh_column")
-material_override = SubResource("mat_stone_dark_moss")
+material_override = ExtResource("m_ash")
 
 [node name="Column3" type="MeshInstance3D" parent="CathedralDeco"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 4.5, -24)
 mesh = SubResource("mesh_column")
-material_override = SubResource("mat_stone_dark_moss")
+material_override = ExtResource("m_ash")
 
 [node name="Column4" type="MeshInstance3D" parent="CathedralDeco"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 4.5, -24)
 mesh = SubResource("mesh_column")
-material_override = SubResource("mat_stone_dark_moss")
+material_override = ExtResource("m_ash")
 
 [node name="Column5" type="MeshInstance3D" parent="CathedralDeco"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 4.5, -27.5)
 mesh = SubResource("mesh_column")
-material_override = SubResource("mat_stone_dark_moss")
+material_override = ExtResource("m_ash")
 
 [node name="Column6" type="MeshInstance3D" parent="CathedralDeco"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 4.5, -27.5)
 mesh = SubResource("mesh_column")
-material_override = SubResource("mat_stone_dark_moss")
+material_override = ExtResource("m_ash")
 
 [node name="Arch1" type="MeshInstance3D" parent="CathedralDeco"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.45, -17)
 mesh = SubResource("mesh_arch")
-material_override = SubResource("mat_stone_dark_moss")
+material_override = ExtResource("m_ash")
 
 [node name="Arch2" type="MeshInstance3D" parent="CathedralDeco"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.45, -24)
 mesh = SubResource("mesh_arch")
-material_override = SubResource("mat_stone_dark_moss")
+material_override = ExtResource("m_ash")
 
 [node name="RoseWindow" type="MeshInstance3D" parent="CathedralDeco"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.5, -28.8)
 rotation = Vector3(1.5708, 0, 0)
 mesh = SubResource("mesh_rose")
-material_override = SubResource("mat_rose")
+material_override = ExtResource("m_rose")
 
 [node name="Mounds" type="Node3D" parent="."]
 
 [node name="Mound1" type="MeshInstance3D" parent="Mounds"]
 transform = Transform3D(1.5, 0, 0, 0, 0.65, 0, 0, 0, 1.5, -12, -1.4, 16)
 mesh = SubResource("mesh_mound")
-material_override = SubResource("mat_spore")
+material_override = ExtResource("m_spore")
 
 [node name="MoundLight1" type="OmniLight3D" parent="Mounds/Mound1"]
 transform = Transform3D(0.666667, 0, 0, 0, 1.538462, 0, 0, 0, 0.666667, 0, 0.923077, 0)
@@ -495,7 +501,7 @@ omni_range = 7.0
 [node name="Mound2" type="MeshInstance3D" parent="Mounds"]
 transform = Transform3D(1.5, 0, 0, 0, 0.65, 0, 0, 0, 1.5, 12, -1.4, 8)
 mesh = SubResource("mesh_mound")
-material_override = SubResource("mat_spore")
+material_override = ExtResource("m_spore")
 
 [node name="MoundLight2" type="OmniLight3D" parent="Mounds/Mound2"]
 transform = Transform3D(0.666667, 0, 0, 0, 1.538462, 0, 0, 0, 0.666667, 0, 0.923077, 0)
@@ -506,17 +512,17 @@ omni_range = 7.0
 [node name="Mound3" type="MeshInstance3D" parent="Mounds"]
 transform = Transform3D(1.5, 0, 0, 0, 0.65, 0, 0, 0, 1.5, -10, -1.4, -2)
 mesh = SubResource("mesh_mound")
-material_override = SubResource("mat_spore")
+material_override = ExtResource("m_spore")
 
 [node name="Mound4" type="MeshInstance3D" parent="Mounds"]
 transform = Transform3D(1.5, 0, 0, 0, 0.65, 0, 0, 0, 1.5, 10, -1.4, -8)
 mesh = SubResource("mesh_mound")
-material_override = SubResource("mat_spore")
+material_override = ExtResource("m_spore")
 
 [node name="Mound5" type="MeshInstance3D" parent="Mounds"]
 transform = Transform3D(1.5, 0, 0, 0, 0.65, 0, 0, 0, 1.5, -13, -1.4, 28)
 mesh = SubResource("mesh_mound")
-material_override = SubResource("mat_spore")
+material_override = ExtResource("m_spore")
 
 [node name="TerraceLantern" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, 33)
@@ -524,7 +530,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, 33)
 [node name="Post" type="MeshInstance3D" parent="TerraceLantern"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
 mesh = SubResource("mesh_post")
-material_override = SubResource("mat_wood")
+material_override = ExtResource("m_planks")
 
 [node name="Lamp" type="MeshInstance3D" parent="TerraceLantern"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.75, 0)
@@ -544,6 +550,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0, 33)
 collision_layer = 16
 collision_mask = 0
 script = ExtResource("1_portal")
+swirl_prefix = "hub"
 prompt_text = "Return to the Lantern Spire"
 target_scene_path = "res://scenes/hub/lantern_spire.tscn"
 target_spawn = "hub_from_orchard"
@@ -556,22 +563,22 @@ shape = SubResource("shape_portal_gate")
 [node name="Panel" type="MeshInstance3D" parent="HubGate/Portal"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
 mesh = SubResource("mesh_portal_panel")
-material_override = SubResource("mat_portal_amber")
+material_override = ExtResource("m_portal")
 
 [node name="PillarL" type="MeshInstance3D" parent="HubGate"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1, 1.4, 0)
 mesh = SubResource("mesh_portal_pillar")
-material_override = SubResource("mat_stone_moss")
+material_override = ExtResource("m_moss")
 
 [node name="PillarR" type="MeshInstance3D" parent="HubGate"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 1.4, 0)
 mesh = SubResource("mesh_portal_pillar")
-material_override = SubResource("mat_stone_moss")
+material_override = ExtResource("m_moss")
 
 [node name="Top" type="MeshInstance3D" parent="HubGate"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.9, 0)
 mesh = SubResource("mesh_portal_top")
-material_override = SubResource("mat_stone_moss")
+material_override = ExtResource("m_moss")
 
 [node name="Player" parent="." instance=ExtResource("2_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 38)

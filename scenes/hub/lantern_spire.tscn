@@ -1,10 +1,19 @@
-[gd_scene load_steps=41 format=3]
+[gd_scene load_steps=50 format=3]
 
 [ext_resource type="Script" path="res://scripts/interact/portal_door.gd" id="1_portal"]
 [ext_resource type="Script" path="res://scripts/interact/base_interactable.gd" id="2_baseint"]
 [ext_resource type="Script" path="res://scripts/interact/lantern_shrine.gd" id="3_shrine"]
 [ext_resource type="Script" path="res://scripts/interact/npc_stub.gd" id="4_npc"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="5_player"]
+[ext_resource type="ShaderMaterial" path="res://scenes/materials/mat_flagstone.tres" id="m_flag"]
+[ext_resource type="ShaderMaterial" path="res://scenes/materials/mat_ashlar.tres" id="m_ash"]
+[ext_resource type="ShaderMaterial" path="res://scenes/materials/mat_planks.tres" id="m_planks"]
+[ext_resource type="ShaderMaterial" path="res://scenes/materials/mat_cloth.tres" id="m_cloth"]
+[ext_resource type="ShaderMaterial" path="res://scenes/materials/mat_sigil_orchard.tres" id="m_gate_o"]
+[ext_resource type="ShaderMaterial" path="res://scenes/materials/mat_sigil_archive.tres" id="m_gate_a"]
+[ext_resource type="ShaderMaterial" path="res://scenes/materials/mat_sigil_tundra.tres" id="m_gate_t"]
+[ext_resource type="ShaderMaterial" path="res://scenes/materials/mat_sigil_vineyard.tres" id="m_gate_v"]
+[ext_resource type="ShaderMaterial" path="res://scenes/materials/mat_sigil_crown.tres" id="m_gate_c"]
 
 [sub_resource type="Environment" id="env_hub"]
 background_mode = 0
@@ -175,7 +184,7 @@ shape = SubResource("shape_floor")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Floor"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 mesh = SubResource("mesh_floor")
-material_override = SubResource("mat_stone")
+material_override = ExtResource("m_flag")
 
 [node name="WallNorth" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -20.5)
@@ -185,7 +194,7 @@ shape = SubResource("shape_wall_ns")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="WallNorth"]
 mesh = SubResource("mesh_wall_ns")
-material_override = SubResource("mat_stone_dark")
+material_override = ExtResource("m_ash")
 
 [node name="WallSouth" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 20.5)
@@ -195,7 +204,7 @@ shape = SubResource("shape_wall_ns")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="WallSouth"]
 mesh = SubResource("mesh_wall_ns")
-material_override = SubResource("mat_stone_dark")
+material_override = ExtResource("m_ash")
 
 [node name="WallEast" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.5, 3, 0)
@@ -205,7 +214,7 @@ shape = SubResource("shape_wall_ew")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="WallEast"]
 mesh = SubResource("mesh_wall_ew")
-material_override = SubResource("mat_stone_dark")
+material_override = ExtResource("m_ash")
 
 [node name="WallWest" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.5, 3, 0)
@@ -215,7 +224,7 @@ shape = SubResource("shape_wall_ew")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="WallWest"]
 mesh = SubResource("mesh_wall_ew")
-material_override = SubResource("mat_stone_dark")
+material_override = ExtResource("m_ash")
 
 [node name="Dais" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
@@ -225,7 +234,7 @@ shape = SubResource("shape_dais")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Dais"]
 mesh = SubResource("mesh_dais")
-material_override = SubResource("mat_stone")
+material_override = ExtResource("m_flag")
 
 [node name="Brazier" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
@@ -252,7 +261,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, -7)
 [node name="Pole" type="MeshInstance3D" parent="LanternPostNE"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
 mesh = SubResource("mesh_post")
-material_override = SubResource("mat_wood")
+material_override = ExtResource("m_planks")
 
 [node name="Lamp" type="MeshInstance3D" parent="LanternPostNE"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 0)
@@ -271,7 +280,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, -7)
 [node name="Pole" type="MeshInstance3D" parent="LanternPostNW"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
 mesh = SubResource("mesh_post")
-material_override = SubResource("mat_wood")
+material_override = ExtResource("m_planks")
 
 [node name="Lamp" type="MeshInstance3D" parent="LanternPostNW"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 0)
@@ -290,7 +299,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 7)
 [node name="Pole" type="MeshInstance3D" parent="LanternPostSE"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
 mesh = SubResource("mesh_post")
-material_override = SubResource("mat_wood")
+material_override = ExtResource("m_planks")
 
 [node name="Lamp" type="MeshInstance3D" parent="LanternPostSE"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 0)
@@ -309,7 +318,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, 7)
 [node name="Pole" type="MeshInstance3D" parent="LanternPostSW"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
 mesh = SubResource("mesh_post")
-material_override = SubResource("mat_wood")
+material_override = ExtResource("m_planks")
 
 [node name="Lamp" type="MeshInstance3D" parent="LanternPostSW"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 0)
@@ -329,6 +338,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0, -19.55)
 collision_layer = 16
 collision_mask = 0
 script = ExtResource("1_portal")
+swirl_prefix = "orchard"
 prompt_text = "Enter — The Drowned Orchard"
 target_scene_path = "res://scenes/realms/orchard_blockout.tscn"
 target_spawn = "orchard_entry"
@@ -341,24 +351,24 @@ shape = SubResource("shape_gate")
 [node name="DoorMesh" type="MeshInstance3D" parent="GateOrchard/Portal"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
 mesh = SubResource("mesh_gate_door")
-material_override = SubResource("mat_gate_orchard")
+material_override = ExtResource("m_gate_o")
 
 [node name="Frame" type="Node3D" parent="GateOrchard"]
 
 [node name="PillarL" type="MeshInstance3D" parent="GateOrchard/Frame"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.85, 2.6, 0)
 mesh = SubResource("mesh_pillar")
-material_override = SubResource("mat_stone_dark")
+material_override = ExtResource("m_ash")
 
 [node name="PillarR" type="MeshInstance3D" parent="GateOrchard/Frame"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.85, 2.6, 0)
 mesh = SubResource("mesh_pillar")
-material_override = SubResource("mat_stone_dark")
+material_override = ExtResource("m_ash")
 
 [node name="Lintel" type="MeshInstance3D" parent="GateOrchard/Frame"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.5, 0)
 mesh = SubResource("mesh_lintel")
-material_override = SubResource("mat_stone_dark")
+material_override = ExtResource("m_ash")
 
 [node name="GateArchive" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -19.55)
@@ -367,6 +377,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -19.55)
 collision_layer = 16
 collision_mask = 0
 script = ExtResource("1_portal")
+swirl_prefix = "archive"
 prompt_text = "The Cinder Archive"
 target_scene_path = ""
 target_spawn = ""
@@ -380,24 +391,24 @@ shape = SubResource("shape_gate")
 [node name="DoorMesh" type="MeshInstance3D" parent="GateArchive/Portal"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
 mesh = SubResource("mesh_gate_door")
-material_override = SubResource("mat_gate_archive")
+material_override = ExtResource("m_gate_a")
 
 [node name="Frame" type="Node3D" parent="GateArchive"]
 
 [node name="PillarL" type="MeshInstance3D" parent="GateArchive/Frame"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.85, 2.6, 0)
 mesh = SubResource("mesh_pillar")
-material_override = SubResource("mat_stone_dark")
+material_override = ExtResource("m_ash")
 
 [node name="PillarR" type="MeshInstance3D" parent="GateArchive/Frame"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.85, 2.6, 0)
 mesh = SubResource("mesh_pillar")
-material_override = SubResource("mat_stone_dark")
+material_override = ExtResource("m_ash")
 
 [node name="Lintel" type="MeshInstance3D" parent="GateArchive/Frame"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.5, 0)
 mesh = SubResource("mesh_lintel")
-material_override = SubResource("mat_stone_dark")
+material_override = ExtResource("m_ash")
 
 [node name="GateTundra" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -19.55)
@@ -406,6 +417,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -19.55)
 collision_layer = 16
 collision_mask = 0
 script = ExtResource("1_portal")
+swirl_prefix = "tundra"
 prompt_text = "The Glass Tundra"
 target_scene_path = ""
 target_spawn = ""
@@ -419,24 +431,24 @@ shape = SubResource("shape_gate")
 [node name="DoorMesh" type="MeshInstance3D" parent="GateTundra/Portal"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
 mesh = SubResource("mesh_gate_door")
-material_override = SubResource("mat_gate_tundra")
+material_override = ExtResource("m_gate_t")
 
 [node name="Frame" type="Node3D" parent="GateTundra"]
 
 [node name="PillarL" type="MeshInstance3D" parent="GateTundra/Frame"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.85, 2.6, 0)
 mesh = SubResource("mesh_pillar")
-material_override = SubResource("mat_stone_dark")
+material_override = ExtResource("m_ash")
 
 [node name="PillarR" type="MeshInstance3D" parent="GateTundra/Frame"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.85, 2.6, 0)
 mesh = SubResource("mesh_pillar")
-material_override = SubResource("mat_stone_dark")
+material_override = ExtResource("m_ash")
 
 [node name="Lintel" type="MeshInstance3D" parent="GateTundra/Frame"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.5, 0)
 mesh = SubResource("mesh_lintel")
-material_override = SubResource("mat_stone_dark")
+material_override = ExtResource("m_ash")
 
 [node name="GateVineyard" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -19.55)
@@ -445,6 +457,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -19.55)
 collision_layer = 16
 collision_mask = 0
 script = ExtResource("1_portal")
+swirl_prefix = "vineyard"
 prompt_text = "The Bone Vineyard"
 target_scene_path = ""
 target_spawn = ""
@@ -458,24 +471,24 @@ shape = SubResource("shape_gate")
 [node name="DoorMesh" type="MeshInstance3D" parent="GateVineyard/Portal"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
 mesh = SubResource("mesh_gate_door")
-material_override = SubResource("mat_gate_vineyard")
+material_override = ExtResource("m_gate_v")
 
 [node name="Frame" type="Node3D" parent="GateVineyard"]
 
 [node name="PillarL" type="MeshInstance3D" parent="GateVineyard/Frame"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.85, 2.6, 0)
 mesh = SubResource("mesh_pillar")
-material_override = SubResource("mat_stone_dark")
+material_override = ExtResource("m_ash")
 
 [node name="PillarR" type="MeshInstance3D" parent="GateVineyard/Frame"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.85, 2.6, 0)
 mesh = SubResource("mesh_pillar")
-material_override = SubResource("mat_stone_dark")
+material_override = ExtResource("m_ash")
 
 [node name="Lintel" type="MeshInstance3D" parent="GateVineyard/Frame"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.5, 0)
 mesh = SubResource("mesh_lintel")
-material_override = SubResource("mat_stone_dark")
+material_override = ExtResource("m_ash")
 
 [node name="GateCrown" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, -19.55)
@@ -484,6 +497,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, -19.55)
 collision_layer = 16
 collision_mask = 0
 script = ExtResource("1_portal")
+swirl_prefix = "crown"
 prompt_text = "The Hollow Crown"
 target_scene_path = ""
 target_spawn = ""
@@ -497,24 +511,24 @@ shape = SubResource("shape_gate")
 [node name="DoorMesh" type="MeshInstance3D" parent="GateCrown/Portal"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
 mesh = SubResource("mesh_gate_door")
-material_override = SubResource("mat_gate_crown")
+material_override = ExtResource("m_gate_c")
 
 [node name="Frame" type="Node3D" parent="GateCrown"]
 
 [node name="PillarL" type="MeshInstance3D" parent="GateCrown/Frame"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.85, 2.6, 0)
 mesh = SubResource("mesh_pillar")
-material_override = SubResource("mat_stone_dark")
+material_override = ExtResource("m_ash")
 
 [node name="PillarR" type="MeshInstance3D" parent="GateCrown/Frame"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.85, 2.6, 0)
 mesh = SubResource("mesh_pillar")
-material_override = SubResource("mat_stone_dark")
+material_override = ExtResource("m_ash")
 
 [node name="Lintel" type="MeshInstance3D" parent="GateCrown/Frame"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.5, 0)
 mesh = SubResource("mesh_lintel")
-material_override = SubResource("mat_stone_dark")
+material_override = ExtResource("m_ash")
 
 [node name="Forge" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0, -6)
@@ -526,7 +540,7 @@ shape = SubResource("shape_forge")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Forge"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
 mesh = SubResource("mesh_forge")
-material_override = SubResource("mat_stone_dark")
+material_override = ExtResource("m_ash")
 
 [node name="ForgeArea" type="Area3D" parent="Forge"]
 collision_layer = 16
@@ -546,7 +560,7 @@ shape = SubResource("shape_pedestal")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Shrine"]
 mesh = SubResource("mesh_pedestal")
-material_override = SubResource("mat_stone")
+material_override = ExtResource("m_flag")
 
 [node name="ShrineFlame" type="MeshInstance3D" parent="Shrine"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
@@ -585,7 +599,7 @@ shape = SubResource("shape_npc")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="NpcWickswen"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 mesh = SubResource("mesh_npc")
-material_override = SubResource("mat_npc_cloth")
+material_override = ExtResource("m_cloth")
 
 [node name="NpcCasimir" type="Area3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 12)

@@ -9,6 +9,41 @@ extends BaseInteractable
 ## "realm:key" that must be truthy to pass. Empty = always open.
 @export var required_flag := ""
 @export var locked_prompt := "A sigil seals this gate."
+## Animated-SVG swirl frame set under assets/textures/svg_frames/<prefix>/.
+## Frames are pre-rasterized PNGs; this timer cycles the shader texture.
+@export var swirl_prefix := ""
+@export var swirl_fps := 10.0
+
+var _swirl_textures: Array[Texture2D] = []
+var _swirl_index := 0
+var _swirl_material: ShaderMaterial
+
+
+func _ready() -> void:
+	if swirl_prefix.is_empty():
+		return
+	var dir := "res://assets/textures/svg_frames/" + swirl_prefix + "/"
+	for frame in range(8):
+		var path := "%s%s_f%02d.png" % [dir, swirl_prefix, frame]
+		if ResourceLoader.exists(path):
+			_swirl_textures.append(load(path) as Texture2D)
+	for child in get_children():
+		if child is MeshInstance3D and (child as MeshInstance3D).material_override is ShaderMaterial:
+			_swirl_material = (child as MeshInstance3D).material_override
+			break
+	if _swirl_material != null and not _swirl_textures.is_empty():
+		var timer := Timer.new()
+		timer.wait_time = 1.0 / swirl_fps
+		timer.autostart = true
+		timer.timeout.connect(_advance_swirl)
+		add_child(timer)
+
+
+func _advance_swirl() -> void:
+	if _swirl_textures.is_empty():
+		return
+	_swirl_index = (_swirl_index + 1) % _swirl_textures.size()
+	_swirl_material.set_shader_parameter("albedo_tex", _swirl_textures[_swirl_index])
 
 
 func get_prompt() -> String:
