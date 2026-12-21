@@ -53,6 +53,8 @@ func _load_data() -> Dictionary:
 func _physics_process(delta: float) -> void:
 	if state == State.DEAD:
 		return
+	if DevTools.freeze_ai:
+		return  # clean art captures: AI tableau holds still
 	if health != null and health.is_frozen():
 		velocity = Vector3.ZERO
 		return

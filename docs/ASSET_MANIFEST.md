@@ -42,6 +42,12 @@ LODs LOD0/1/2 for characters and large props.
 | Greybox Orchard slice | scenes/realms/orchard_blockout.tscn | env blockout | blockout→textured | orchard biome set wired |
 | First-person arms viewmodel | scenes/player/player.tscn | wpn blockout | blockout | sleeves+hands; class arms replace in M2/M5 |
 | M1 verification screenshots | docs/screenshots/m1_*.png (4) | reference | — | vision-reviewed each pass |
+| Ashkin / Hollow Hound / Wailer scenes | scenes/actors/*.tscn | chr blockout | blockout | distinct silhouettes; coal-slit eyes; flat era materials, textured in M3+ |
+| Sonic ring projectile | scenes/actors/sonic_ring.tscn | vfx/actor | blockout | fullbright cyan disc |
+| Death dissolve VFX | scenes/vfx/vfx_death_dissolve.tscn | vfx | final-placeholder | rising ash particles + glow flash |
+| Weapon VFX stubs ×4 | scenes/vfx/vfx_{bash,hammer,flail,oath}*.tscn | vfx | final-placeholder | ring mask tinted per weapon + burst + flash; identity layer per weapon |
+| HUD vial SVG frames + fills | assets/svg/hud/*, tex_hud_*_fill_32x64.png | ui | final-placeholder | SVG source of truth; clipped vertical fill |
+| M2 verification screenshots | docs/screenshots/m2_*.png (3) | reference | — | wedge direction + combat tableau vision-verified |
 
 ## Prop library plan (~200, M3)
 

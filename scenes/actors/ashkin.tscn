@@ -8,7 +8,7 @@ radius = 0.4
 height = 1.8
 
 [sub_resource type="StandardMaterial3D" id="mat_body"]
-albedo_color = Color(0.13, 0.12, 0.13, 1)
+albedo_color = Color(0.18, 0.17, 0.18, 1)
 roughness = 0.95
 
 [sub_resource type="StandardMaterial3D" id="mat_eye"]
@@ -28,10 +28,8 @@ radial_segments = 8
 [sub_resource type="BoxMesh" id="m_arm"]
 size = Vector3(0.12, 0.12, 0.7)
 
-[sub_resource type="SphereMesh" id="m_eye"]
-radius = 0.05
-rings = 4
-radial_segments = 6
+[sub_resource type="BoxMesh" id="m_eye"]
+size = Vector3(0.07, 0.02, 0.01)
 
 [node name="Ashkin" type="CharacterBody3D" groups=["enemy"]]
 collision_layer = 4
@@ -65,12 +63,12 @@ mesh = SubResource("m_head")
 material_override = SubResource("mat_body")
 
 [node name="EyeL" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09, 1.75, -0.46)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09, 1.74, -0.49)
 mesh = SubResource("m_eye")
 material_override = SubResource("mat_eye")
 
 [node name="EyeR" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09, 1.75, -0.46)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09, 1.74, -0.49)
 mesh = SubResource("m_eye")
 material_override = SubResource("mat_eye")
 

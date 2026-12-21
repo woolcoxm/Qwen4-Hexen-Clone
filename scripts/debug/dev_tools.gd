@@ -9,6 +9,8 @@ var god := false
 ## Set during automated screenshot runs so desktop mouse noise can't rotate
 ## the captured camera between frames.
 var freeze_look := false
+## VESPERFALL_FREEZE_AI=1: enemy AI holds still for clean art captures.
+var freeze_ai := false
 
 var _overlay: CanvasLayer
 var _overlay_label: Label
@@ -17,6 +19,7 @@ var _capture_min_frames := 60
 var _capture_max_sec := 8.0
 var _capture_elapsed := 0.0
 var _capture_done := 0
+var _capture_at_sec := -1.0
 var _perf_enabled := false
 var _perf_seconds_left := 0.0
 
@@ -38,10 +41,17 @@ func _ready() -> void:
 		_capture_max_sec = maxf(wait, 8.0)
 		_capture_elapsed = 0.0
 		_capture_done = 0
+		var at_text := OS.get_environment("VESPERFALL_CAPTURE_AT")
+		if not at_text.is_empty():
+			_capture_at_sec = float(at_text)
 	if OS.get_environment("VESPERFALL_DEMO") == "1":
 		call_deferred("_demo_spawn")
+	if OS.get_environment("VESPERFALL_FREEZE_AI") == "1":
+		freeze_ai = true
 	if OS.get_environment("VESPERFALL_SELFCHECK") == "1":
 		_selfcheck()
+	if OS.get_environment("VESPERFALL_HURT") == "1":
+		call_deferred("_hurt_demo")
 	_perf_enabled = OS.get_environment("VESPERFALL_PERF") == "1"
 	if _perf_enabled:
 		var rd := RenderingServer.get_video_adapter_name()
@@ -73,7 +83,9 @@ func _process(delta: float) -> void:
 	if _capture_path != "" and _capture_done >= 0:
 		_capture_elapsed += delta
 		_capture_done += 1
-		if _capture_done >= _capture_min_frames or _capture_elapsed >= _capture_max_sec:
+		var due := _capture_elapsed >= _capture_at_sec if _capture_at_sec > 0.0 \
+				else (_capture_done >= _capture_min_frames or _capture_elapsed >= _capture_max_sec)
+		if due:
 			_do_capture()
 	if _overlay_label != null and _overlay_label.visible:
 		_update_overlay()
@@ -142,14 +154,22 @@ func _selfcheck() -> void:
 	get_tree().quit(0 if moved > 0.3 else 1)
 
 
+func _hurt_demo() -> void:
+	# VESPERFALL_HURT=1: take a hit so HUD vials + damage wedge show in captures.
+	await get_tree().create_timer(0.8).timeout
+	var player := get_tree().get_first_node_in_group("player") as Node3D
+	if player != null and player.has_method("request_damage"):
+		player.request_damage(18.0, player.global_transform.basis.x, null)
+
+
 func _demo_spawn() -> void:
 	# VESPERFALL_DEMO=1: stage a live combat vignette for screenshots.
 	var player := get_tree().get_first_node_in_group("player") as Node3D
 	if player == null:
 		return
 	var fwd := -player.global_transform.basis.z
-	spawn_enemy("ashkin", player.global_position + fwd * 4.0 + Vector3(1.6, 0, 0))
-	spawn_enemy("hollow_hound", player.global_position + fwd * 5.5 + Vector3(-2.6, 0, 0))
+	spawn_enemy("ashkin", player.global_position + fwd * 7.5 + Vector3(1.8, 0, 0))
+	spawn_enemy("hollow_hound", player.global_position + fwd * 9.0 + Vector3(-2.8, 0, 0))
 
 
 # ------------------------------------------------------------- internals

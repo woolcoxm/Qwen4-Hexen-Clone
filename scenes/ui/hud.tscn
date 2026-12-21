@@ -1,6 +1,11 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/hud.gd" id="1_hud"]
+[ext_resource type="Script" path="res://scripts/ui/damage_dir.gd" id="2_dmg"]
+[ext_resource type="Texture2D" path="res://assets/textures/tex_hud_ember_fill_32x64.png" id="3_ember"]
+[ext_resource type="Texture2D" path="res://assets/textures/tex_hud_mana_fill_32x64.png" id="4_mana"]
+[ext_resource type="Texture2D" path="res://assets/textures/svg_frames/hud/hud_vial_health.png" id="5_frame_h"]
+[ext_resource type="Texture2D" path="res://assets/textures/svg_frames/hud/hud_vial_mana.png" id="6_frame_m"]
 
 [node name="HUD" type="CanvasLayer"]
 layer = 10
@@ -34,11 +39,80 @@ vertical_alignment = 1
 theme_override_colors/font_color = Color(1, 0.87, 0.55, 1)
 theme_override_font_sizes/font_size = 20
 
-[node name="VitalsLabel" type="Label" parent="."]
-offset_left = 16.0
-offset_top = 12.0
-offset_right = 460.0
-offset_bottom = 40.0
+[node name="VitalsRoot" type="Control" parent="."]
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -124.0
+offset_right = 210.0
+offset_bottom = -24.0
+mouse_filter = 2
+
+[node name="HealthVial" type="Control" parent="VitalsRoot"]
+clip_contents = true
+offset_right = 32.0
+offset_bottom = 64.0
+mouse_filter = 2
+
+[node name="Fill" type="TextureRect" parent="VitalsRoot/HealthVial"]
+texture = ExtResource("3_ember")
+offset_top = 0.0
+offset_right = 32.0
+offset_bottom = 64.0
+mouse_filter = 2
+
+[node name="Frame" type="TextureRect" parent="VitalsRoot/HealthVial"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_frame_h")
+mouse_filter = 2
+
+[node name="ManaVial" type="Control" parent="VitalsRoot"]
+clip_contents = true
+offset_left = 44.0
+offset_right = 76.0
+offset_bottom = 64.0
+mouse_filter = 2
+
+[node name="Fill" type="TextureRect" parent="VitalsRoot/ManaVial"]
+texture = ExtResource("4_mana")
+offset_right = 32.0
+offset_bottom = 64.0
+mouse_filter = 2
+
+[node name="Frame" type="TextureRect" parent="VitalsRoot/ManaVial"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("6_frame_m")
+mouse_filter = 2
+
+[node name="ChargeLabel" type="Label" parent="VitalsRoot"]
+offset_left = 88.0
+offset_top = 8.0
+offset_right = 186.0
+offset_bottom = 30.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.78, 0.4, 1)
+theme_override_font_sizes/font_size = 13
+text = "RDY"
+
+[node name="NumericLabel" type="Label" parent="VitalsRoot"]
+offset_left = 0.0
+offset_top = 68.0
+offset_right = 186.0
+offset_bottom = 90.0
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.92, 0.76, 0.5, 1)
-theme_override_font_sizes/font_size = 16
+theme_override_font_sizes/font_size = 12
+
+[node name="DamageIndicator" type="Control" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_dmg")

@@ -119,7 +119,32 @@ Measured (hub scene, llvmpipe): boot-to-scene **1053 ms** (was 30–50 s), stead
 state **30–35 fps** at Potato/0.5 scale on software rendering. Smoke test grew a
 synthetic-W movement check: 97/97 PASS, zero errors.
 
-## Next up — M2 (Combat core)
+### M2 — Combat core ✅ (2026-12-21, tag v0.0.0.2.1)
+
+- **M2a foundation**: HealthComponent (damage/heal/stagger/hit-stop freeze in real-time ticks),
+  juice_camera (kick/shake/roll springs), directional damage wedge (`damage_dir.gd`), request_damage
+  routing through block/parry mitigation on the player.
+- **M2b Wardbreaker kit** (data-driven, `data/weapons/wardbreaker.json`): Oath-Bulwark Gauntlet
+  (bash + block/parry window), Vesperfall Greathammer (3-hit chain + charged smash), Votive
+  Chain-Flail (wide sweep + spin), Breaking Oath ultimate (ground-shatter ring). Cone-sweep hit
+  resolution vs physics layer 3; knockback/stagger/hit-stop per weapon; unique VFX scene per weapon
+  (`scenes/vfx/vfx_*`); motif briefs enforce the uniqueness doctrine.
+- **M2c enemies**: BaseEnemy FSM (IDLE/PATROL/ALERT/CHASE/ATTACK/STAGGER/DEAD) + NavigationAgent3D
+  (direct-steer fallback until M6 navmeshes), LOS raycast vision, alert propagation to allies,
+  telegraph lights, leap (hound) and projectile (wailer sonic ring) attacks, death dissolve VFX +
+  bestiary record. Ashkin / Hollow Hound / Wailer scenes with distinct silhouettes; four placed in
+  the orchard blockout for live verification.
+- **M2d HUD v1**: SVG-framed ember/mana vials with clipped vertical fills (`assets/svg/hud/*` →
+  rasterized), weapon name + charge/cooldown readout, numeric vitals, crosshair, prompt, damage
+  wedge. Vision-verified: wedge arcs toward hit source; vials track health.
+- **M2e verification**: smoke 97/97 PASS zero errors (incl. synthetic-W movement, FSM escalation,
+  knockback, death/bestiary, block mitigation); captures `m2_hud_vials.png`, `m2_combat_demo.png`
+  vision-reviewed and iterated (eye slits, AI freeze flag for clean tableaux, deterministic
+  `VESPERFALL_CAPTURE_AT`).
+
+Version ledger note: BUILD slot now tracks milestone index (M2 → v0.0.0.2.x).
+
+## Next up — M3 (Art/VFX vertical slice)
 
 Wardbreaker full kit (shield-bash gauntlet, greathammer, chain-flail + Breaking Oath ultimate),
 BaseEnemy + Ashkin / Hollow Hound / Wailer, damage/health/stagger, hit-stop + camera juice,
